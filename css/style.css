@@ -1,0 +1,227 @@
+/* --- ESTILOS GLOBAIS E DE BASE --- */
+body {
+  font-family: "Inter", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* --- COMPONENTES DA UI --- */
+
+/* Barra de Rolagem Personalizada (Webkit) */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background-color: rgba(156, 163, 175, 0.5);
+  border-radius: 20px;
+  border: 3px solid transparent;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background-color: rgba(107, 114, 128, 0.5);
+}
+
+/* Barra de Progresso de Leitura */
+.reading-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0%;
+  height: 3px;
+  background: linear-gradient(90deg, #4f46e5, #ec4899);
+  z-index: 50;
+  transition: width 0.2s ease;
+}
+
+/* Notificação Toast */
+.toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%) translateY(100px);
+  background-color: #1f2937;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  z-index: 100;
+  opacity: 0;
+  transition: all 0.3s ease;
+}
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* --- ESTILOS DE CONTEÚDO E PÁGINA --- */
+
+/* Transição de entrada da página */
+.page-content {
+  animation: fadeIn 0.5s ease-in-out;
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Modo de Leitura para Artigos */
+.reading-mode {
+  max-width: 800px !important;
+  margin: 0 auto !important;
+  padding: 2rem !important;
+}
+.reading-mode .article-actions {
+  display: flex !important;
+}
+
+/* Estilos de Botões Específicos */
+.favorite-btn {
+  transition: all 0.3s ease;
+}
+.favorite-btn.active {
+  color: #f59e0b; /* Amarelo para favorito ativo */
+}
+.social-share-btn {
+  transition: transform 0.2s ease;
+}
+.social-share-btn:hover {
+  transform: translateY(-2px);
+}
+
+/* Estilos de Busca e Sumário */
+.search-result-highlight {
+  background-color: rgba(255, 230, 0, 0.3);
+  padding: 0 2px;
+  border-radius: 3px;
+}
+#toc-desktop-nav a.active {
+  color: #4f46e5; /* indigo-600 */
+  font-weight: 600;
+}
+.dark #toc-desktop-nav a.active {
+  color: #a5b4fc; /* indigo-300 */
+}
+
+/* --- [SEÇÃO OPCIONAL] ESTILOS PARA A PÁGINA 'FOG PROJECT' --- */
+/* Estes estilos são específicos e isolados para não afetar o resto do site */
+
+#fog-wrapper {
+  --bg-color: #f7f8fc;
+  --surface-color: #ffffff;
+  --text-color: #3c4043;
+  --heading-color: #1f2328;
+  --border-color: #e0e0e0;
+  --primary-color: #4285f4;
+  --gradient-start: #89b3ff;
+  --gradient-end: #ad50ff;
+  --code-bg: #282c34;
+  --code-text: #abb2bf;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    Helvetica, Arial, sans-serif;
+  line-height: 1.7;
+  color: var(--text-color);
+  background-color: var(--bg-color);
+  font-size: 16px;
+}
+
+.dark #fog-wrapper {
+  --bg-color: #1a1a1a;
+  --surface-color: #2a2a2a;
+  --text-color: #c4c4c4;
+  --heading-color: #ffffff;
+  --border-color: #444444;
+}
+
+#fog-wrapper main {
+  background-color: var(--surface-color);
+  padding: 30px 40px;
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+}
+
+/* ... (o restante dos estilos de #fog-wrapper permanece o mesmo) ... */
+
+#fog-wrapper h1,
+#fog-wrapper h2,
+#fog-wrapper h3,
+#fog-wrapper h4 {
+  font-weight: 600;
+  color: var(--heading-color);
+  margin-top: 2em;
+  margin-bottom: 1em;
+}
+#fog-wrapper h2 {
+  font-size: 1.8em;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--border-color);
+}
+#fog-wrapper table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 25px 0;
+}
+#fog-wrapper th,
+#fog-wrapper td {
+  border: 1px solid var(--border-color);
+  padding: 14px;
+  text-align: left;
+}
+#fog-wrapper img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 10px;
+  margin: 20px auto;
+  display: block;
+}
+
+/* --- ESTILOS PARA A LISTA DE CERTIFICADOS --- */
+
+.certificates-list {
+  list-style: none; /* Remove os pontos da lista */
+  padding: 0;
+  margin-top: 1.5em;
+}
+
+.certificate-item {
+  display: flex; /* Cria o layout flexível */
+  align-items: flex-start; /* Alinha o ícone com o topo do texto */
+  margin-bottom: 24px; /* Espaço entre os certificados */
+}
+
+.certificate-icon {
+  color: #28a745; /* Cor verde para o ícone */
+  margin-right: 16px; /* Espaço entre o ícone e o texto */
+  flex-shrink: 0; /* Impede que o ícone seja esmagado */
+  margin-top: 2px; /* Ajuste fino vertical */
+}
+
+.certificate-info {
+  display: flex;
+  flex-direction: column; /* Coloca o título em cima da instituição */
+}
+
+.certificate-title {
+  font-size: 1.1em;
+  font-weight: 600;
+  color: var(--heading-color); /* Usa a cor do título do seu tema */
+  margin: 0; /* Remove margens padrão */
+  line-height: 1.4;
+}
+
+.certificate-institution {
+  font-size: 0.95em;
+  color: var(--text-color); /* Usa a cor do texto do seu tema */
+  margin: 4px 0 0 0; /* Adiciona um pequeno espaço acima */
+  opacity: 0.8; /* Deixa o texto um pouco mais suave */
+}

